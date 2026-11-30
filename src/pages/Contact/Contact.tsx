@@ -1,16 +1,13 @@
-// src/pages/Home/Contact.tsx
-import React from 'react';
-import Header from '@/components/Header/Header';
-import ContactMe from '@/components/ContactMe/ContactMe';
+import Header from "@/components/Header/Header";
+import Footer from "@/components/Footer/Footer";
+import ContactMe from "@/components/ContactMe/ContactMe";
 
-const Contact: React.FC = () => {
+export default function Contact() {
   return (
-   <main className="relative bg-whi  scroll-smooth text-dar">
-  <Header />
-  <ContactMe />
-</main>
-
+    <main className="flex min-h-[100dvh] flex-col bg-whi text-dar">
+      <Header />
+      <ContactMe standalone />
+      <Footer />
+    </main>
   );
-};
-
-export default Contact;
+}

@@ -1,16 +1,13 @@
+import { useLayoutEffect } from "react";
+import Header from "@/components/Header/Header";
+import Projects from "@/components/Projects/Projects";
 
-import React from 'react';
-import Header from '@/components/Header/Header';
-import Projects from '@/components/Projects/Projects';
-
-const Project: React.FC = () => {
+export default function Project() {
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
   return (
-   <main className="relative bg-whi text-dar scroll-smooth">
-  <Header />
-  <Projects layoutMode="page" />
-</main>
-
+    <main className="bg-whi text-dar">
+      <Header />
+      <Projects />
+    </main>
   );
-};
-
-export default Project;
+}

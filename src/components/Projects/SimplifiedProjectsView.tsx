@@ -284,7 +284,7 @@ function MobileProjectsTable({
 
                   <button
                     type="button"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-black/12 bg-white/70 px-4 py-3 font-rob text-xs uppercase tracking-[0.18em] text-dar transition-colors hover:bg-dar hover:text-whi dark:border-white/10 dark:bg-white/[0.05] dark:text-whi dark:hover:bg-white dark:hover:text-black"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-black/12 bg-white/70 px-4 py-3 font-rob text-xs uppercase tracking-[0.18em] text-dar transition-colors hover:bg-dar hover:text-whi dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:hover:bg-white dark:hover:text-black"
                     onClick={() => onOpenProject(projectIndex)}
                   >
                     {copy.openProjectDetailsLabel}

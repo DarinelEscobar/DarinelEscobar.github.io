@@ -16,7 +16,7 @@ const Header: React.FC = () => {
   };
   return (
     <header
-      className="top-0 left-0 z-50 sticky pt-[env(safe-area-inset-top)] w-full transition-colors duration-100 ease-in-out"
+      className="site-header sticky top-0 z-50 w-full border-b border-border bg-whi pt-[env(safe-area-inset-top)] text-dar"
     >
       {isMobile ? (
         <HeaderMobile

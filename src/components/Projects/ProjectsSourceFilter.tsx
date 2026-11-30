@@ -34,7 +34,7 @@ const ProjectsSourceFilter: React.FC<ProjectsSourceFilterProps> = ({
           baseButtonClass,
           value === "all"
             ? "bg-white text-dar shadow-sm shadow-black/10 dark:bg-white dark:text-black"
-            : "text-dar/75 hover:bg-white/[0.65] dark:text-whi/72 dark:hover:bg-white/[0.08]"
+            : "text-dar hover:bg-white/[0.65] dark:text-white/85 dark:hover:bg-white/[0.08]"
         )}
         onClick={() => onChange("all")}
       >
@@ -48,7 +48,7 @@ const ProjectsSourceFilter: React.FC<ProjectsSourceFilterProps> = ({
           baseButtonClass,
           value === "experience"
             ? "bg-white text-dar shadow-sm shadow-black/10 dark:bg-white dark:text-black"
-            : "text-dar/75 hover:bg-white/[0.65] dark:text-whi/72 dark:hover:bg-white/[0.08]"
+            : "text-dar hover:bg-white/[0.65] dark:text-white/85 dark:hover:bg-white/[0.08]"
         )}
         onClick={() => onChange("experience")}
       >

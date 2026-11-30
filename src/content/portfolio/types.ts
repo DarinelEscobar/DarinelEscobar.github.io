@@ -117,24 +117,11 @@ export interface UiCopy {
     navigationLinks: PortfolioLink[];
   };
   home: {
+    viewProjects: string;
     about: {
-      line1Prefix: string;
-      line1Highlight: string;
-      line1Suffix: string;
-      line2Prefix: string;
-      line2Highlight: string;
-      line2Suffix: string;
-      line3Prefix: string;
-      line3Highlight: string;
-      line3Suffix: string;
-      line4Prefix: string;
-      line4Highlight: string;
-      line4Suffix: string;
-      notePrefix: string;
-      noteHighlightOne: string;
-      noteMiddle: string;
-      noteHighlightTwo: string;
-      noteSuffix: string;
+      title: string;
+      note: string;
+      readCase: string;
     };
     skills: {
       titlePrefix: string;
@@ -156,6 +143,10 @@ export interface UiCopy {
     craftedByLabel: string;
   };
   projects: {
+    featuredTitle: string;
+    archiveTitle: string;
+    viewArchive: string;
+    caseDecision: string;
     exploreProjectLabel: string;
     viewRepositoryLabel: string;
     allProjectsFilterLabel: string;

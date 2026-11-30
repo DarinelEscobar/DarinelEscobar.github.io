@@ -1,6 +1,5 @@
 import type { ProjectData } from "@/content/portfolio/types";
 
-export type ProjectsLayoutMode = "section" | "page";
 export type ProjectsSourceFilterMode = "all" | "experience";
 
 export function getProjectYear(project: ProjectData): string {
@@ -44,4 +43,8 @@ export function groupProjectsByYear(projects: ProjectData[]) {
   });
 
   return Array.from(groupedProjects.entries()).sort(([yearA], [yearB]) => yearB.localeCompare(yearA));
+}
+
+export function selectFeaturedProjects(projects: ProjectData[], names: string[]) {
+  return names.flatMap(name => projects.filter(project => project.name === name));
 }

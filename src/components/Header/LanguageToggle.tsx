@@ -10,7 +10,7 @@ interface LanguageToggleProps {
 
 const languageLabels: Record<Language, string> = {
   en: "English",
-  es: "Spanish",
+  es: "Español",
 };
 
 const LanguageToggle: React.FC<LanguageToggleProps> = ({
@@ -29,7 +29,7 @@ const LanguageToggle: React.FC<LanguageToggleProps> = ({
       aria-label={`${sanitizedTooltipLabel}: ${nextLanguageLabel}`}
       title={`${sanitizedTooltipLabel}: ${nextLanguageLabel}`}
       onClick={() => setLanguage(nextLanguage)}
-      className={`border-b border-transparent pb-px font-rob text-[0.8rem] leading-none transition-all duration-200 hover:border-dar/25 hover:text-dar/70 focus-visible:outline-none dark:hover:border-white/25 dark:hover:text-white/75 ${className} text-dar/60 dark:text-white/70`}
+      className={`border-b border-transparent pb-px font-rob text-[0.8rem] leading-none transition-all duration-200 hover:border-dar/25 hover:text-dar/70  dark:hover:border-white/25 dark:hover:text-white/75 ${className} text-dar/60 dark:text-white/70`}
     >
       {nextLanguageLabel}
     </button>

@@ -38,8 +38,15 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
 
   useEffect(() => {
     const dialog = dialogRef.current;
+    const opener = document.activeElement;
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     dialog?.showModal();
-    return () => dialog?.close();
+    return () => {
+      dialog?.close();
+      document.documentElement.style.overflow = previousOverflow;
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
   }, []);
 
   const updateScrollHint = useCallback(() => {
@@ -140,7 +147,7 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
         <div className="min-h-screen bg-whi text-dar">
           <HeroSection project={project} />
 
-          <section className="px-4 py-24">
+          <section className="px-4 py-10 md:py-16">
             <div className="container mx-auto grid gap-12 lg:grid-cols-3">
               <ProjectDetails
                 project={{
@@ -167,6 +174,7 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
         {showScrollHint && (
           <ScrollIndicator
             containerRef={scrollContainerRef}
+            text={language === "es" ? "Seguir leyendo" : "Continue reading"}
             onClick={handleScrollHintClick}
           />
         )}

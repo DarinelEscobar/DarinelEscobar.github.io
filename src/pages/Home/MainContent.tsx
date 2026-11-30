@@ -1,33 +1,22 @@
-import React from "react";
-import img from "../../assets/images/me.webp";
-import { useResumeContent } from "@/lib/portfolioContent";
+import { ArrowDownRight } from "lucide-react";
+import portrait from "@/assets/images/me.webp";
+import { usePortfolioContent } from "@/lib/portfolioContent";
 
-const MainContent: React.FC = () => {
-  const {
-    personal_info: { short_name },
-  } = useResumeContent();
+export default function MainContent({ onViewProjects }: { onViewProjects: () => void }) {
+  const { resume: { personal_info: { short_name, rol } }, ui } = usePortfolioContent();
 
   return (
-    <section className="flex flex-col justify-center md:justify-between items-center bg-whi w-screen min-h-[100dvh] text-dar gap-4 md:gap-0">
-      <div className="flex flex-none md:flex-grow justify-center items-center">
-        <img
-          src={img}
-          alt={short_name}
-          width="200"
-          height="300"
-          className="shadow-lg rounded-md w-[200px] h-[300px] object-cover"
-          fetchPriority="high"
-          decoding="async"
-        />
+    <div className="page-frame hero-layout">
+      <div className="hero-copy">
+        <h1 className="hero-name">{short_name}</h1>
+        <p className="mt-3 font-lat text-xl sm:text-2xl">{rol}</p>
+        <button className="action-primary mt-7" type="button" onClick={onViewProjects}>
+          {ui.home.viewProjects} <ArrowDownRight size={19} />
+        </button>
       </div>
-
-      <div className="flex justify-center items-center px-4 pb-4 md:pb-8 w-full">
-        <h1 className="custom-title font-cor text-dar text-4xl tracking-wide">
-          {short_name}
-        </h1>
-      </div>
-    </section>
+      <figure className="portrait-frame">
+        <img src={portrait} alt={short_name} width={200} height={300} />
+      </figure>
+    </div>
   );
-};
-
-export default MainContent;
+}
