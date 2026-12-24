@@ -74,11 +74,13 @@ const calculateDuration = (
   const weeks = Math.floor((diffInDays % 30) / 7);
 
   const startFormatted = startDate.toLocaleDateString(locale, {
+    timeZone: "UTC",
     month: "long",
     day: "numeric",
     year: "numeric",
   });
   const endFormatted = endDate.toLocaleDateString(locale, {
+    timeZone: "UTC",
     month: "long",
     day: "numeric",
     year: "numeric",

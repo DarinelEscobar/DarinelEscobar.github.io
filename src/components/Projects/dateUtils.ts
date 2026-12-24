@@ -6,7 +6,7 @@ export const formatDate = (dateStr: string, locale: string) => {
   }
 
   return date
-    .toLocaleString(locale, { month: "short", year: "numeric" })
+    .toLocaleString(locale, { month: "short", year: "numeric", timeZone: "UTC" })
     .replace(".", "")
     .toUpperCase();
 };
