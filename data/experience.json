@@ -3,6 +3,77 @@
   "experience": {
     "projects": [
       {
+        "name": "University Systems Migration",
+        "Project_Overview": "UNICACH wanted graduates and staff to keep using familiar forms and reports after the upgrade. I ran the old and new applications side by side in Docker and compared screens, Oracle records and PDFs. For the dental warehouse, I also traced a test item through receipt, issue and cancellation to check that the ledger agreed with the stock on hand.",
+        "description": "I moved three applications at UNICACH from CodeIgniter 3 to CodeIgniter 4 on PHP 8.4 and verified that the new code produced the same records and reports in key workflows.",
+        "role": "PHP Developer",
+        "technologies": {
+          "Backend": [
+            "PHP 8.4",
+            "CodeIgniter 3",
+            "CodeIgniter 4"
+          ],
+          "Database": [
+            "Oracle"
+          ],
+          "Testing & tools": [
+            "PHPUnit",
+            "Docker",
+            "Git",
+            "Bitbucket"
+          ]
+        },
+        "start_date": "2026-11-19",
+        "end_date": "2026-12-22",
+        "responsibilities": [
+          "Migrated the Egresados alumni survey from institutional sign-in through profile updates and PDF certificate generation.",
+          "Ported the contact and employment questionnaires for Padrón de Egreso, including reference number assignment and certificate reprints.",
+          "Migrated stock receipts, issues, cancellations and PDF and Excel reports for the Depósito Dental inventory system."
+        ],
+        "achievements": [
+          "Matched the legacy JSON responses in all 34 test cases across eight Egresados dropdowns. I also checked option order and saved selections.",
+          "Tested undergraduate registration against Oracle from sign-in through PDF generation. All 94 offline tests for Padrón de Egreso passed.",
+          "Fixed the item ledger’s opening balance calculation. Opening and closing balances then matched the legacy report in all 17 cases with stock movements."
+        ],
+        "client": "UNICACH",
+        "quick_view": {
+          "summary": "I migrated three Oracle-backed applications to CodeIgniter 4 for alumni surveys, graduation registration and dental inventory.",
+          "impact_label": "CodeIgniter 3 → 4",
+          "stack_highlights": [
+            "PHP 8.4",
+            "Oracle",
+            "PHPUnit"
+          ]
+        },
+        "media": [
+          {
+            "type": "image",
+            "description": "Egresados sign-in page with institutional email access on CodeIgniter 4.",
+            "url": "assets/images/UNICACH/egresados-login.webp"
+          },
+          {
+            "type": "image",
+            "description": "Padrón de Egreso employment questionnaire showing a follow-up question based on a test answer.",
+            "url": "assets/images/UNICACH/padron-trayectoria.webp"
+          },
+          {
+            "type": "image",
+            "description": "Depósito Dental stock issue form with a test warehouse and customer.",
+            "url": "assets/images/UNICACH/inventario-salida.webp"
+          },
+          {
+            "type": "image",
+            "description": "A sample issue slip generated as a PDF with three units of a test item.",
+            "url": "assets/images/UNICACH/inventario-vale.webp"
+          },
+          {
+            "type": "image",
+            "description": "Stock reports by warehouse and budget item, with PDF and Excel exports.",
+            "url": "assets/images/UNICACH/inventario-existencias.webp"
+          }
+        ]
+      },
+      {
         "name": "FREX Club",
         "Project_Overview": "FREX Club lets businesses run their own loyalty programs while customers keep their cards and benefits in one Flutter wallet. I was the sole freelance developer responsible for planning, the Laravel panel and API, the app, and technical handoff. Three decisions shaped the MVP: one customer identity with independent memberships per business; a points ledger corrected through new adjustments rather than overwritten history; and checkout operations performed by staff while customers consult their balances and rewards. General and birthday promotions were added in later iterations. The portfolio period is June–September 2026; the interface captures and conceptual promotional film represent later work from October 2026 and use demonstration data.",
         "description": "End-to-end development of a loyalty platform: Laravel business administration, a protected REST API and a Flutter wallet for customer cards, points, rewards and promotions.",

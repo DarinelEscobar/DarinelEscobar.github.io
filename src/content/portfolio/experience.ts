@@ -13,6 +13,49 @@ const englishTranslations: Record<string, ProjectTranslation> = {
 };
 
 const spanishTranslations: Record<string, ProjectTranslation> = {
+  "University Systems Migration": {
+    "name": "Migración de sistemas universitarios",
+    "Project_Overview": "La UNICACH quería que los egresados y el personal siguieran usando los mismos formularios y reportes después de la migración. Ejecuté ambas versiones en Docker y comparé las pantallas, los registros en Oracle y los PDF. En el Depósito Dental seguí un artículo de prueba desde la entrada hasta la salida y la cancelación de ambos movimientos para comprobar que el kárdex coincidiera con las existencias.",
+    "description": "Migré tres aplicaciones de la UNICACH de CodeIgniter 3 a CodeIgniter 4 con PHP 8.4 y verifiqué que los procesos principales generaran los mismos registros y reportes.",
+    "role": "Desarrollador PHP",
+    "technologies": {
+      "Backend": [
+        "PHP 8.4",
+        "CodeIgniter 3",
+        "CodeIgniter 4"
+      ],
+      "Base de datos": [
+        "Oracle"
+      ],
+      "Pruebas y herramientas": [
+        "PHPUnit",
+        "Docker",
+        "Git",
+        "Bitbucket"
+      ]
+    },
+    "responsibilities": [
+      "Migré la encuesta de Egresados desde el acceso con correo institucional hasta la actualización de datos y la generación de la constancia en PDF.",
+      "Adapté los cuestionarios de localización y trayectoria laboral del Padrón de Egreso, la asignación de folios y la reimpresión de constancias.",
+      "Migré las entradas, salidas y cancelaciones del inventario del Depósito Dental, junto con los reportes en PDF y Excel."
+    ],
+    "achievements": [
+      "Confirmé que las respuestas JSON de los ocho catálogos de Egresados coincidían en los 34 casos de prueba. También revisé el orden de las opciones y las selecciones guardadas.",
+      "Verifiqué con Oracle el registro de licenciatura desde el inicio de sesión hasta la generación de la constancia. El Padrón de Egreso pasó las 94 pruebas locales.",
+      "Corregí el cálculo del saldo inicial del kárdex por artículo. Los saldos iniciales y finales coincidieron con el reporte anterior en los 17 casos con movimientos."
+    ],
+    "quick_view": {
+      "summary": "Migré a CodeIgniter 4 tres sistemas con Oracle para la encuesta de Egresados, el Padrón de Egreso y el inventario del Depósito Dental.",
+      "impact_label": "CodeIgniter 3 → 4"
+    },
+    "mediaDescriptions": [
+      "Acceso a la encuesta de Egresados con correo institucional en CodeIgniter 4.",
+      "Cuestionario de trayectoria laboral del Padrón de Egreso con una pregunta que depende de la respuesta de prueba.",
+      "Registro de una salida del Depósito Dental con almacén y cliente de prueba.",
+      "Vale de salida en PDF por tres unidades de un artículo de prueba.",
+      "Reporte de existencias por almacén y partida con opciones de descarga en PDF y Excel."
+    ]
+  },
   "FREX Club": {
     "Project_Overview": "FREX Club permite que cada negocio opere su propio programa de fidelización y que sus clientes reúnan tarjetas y beneficios en una billetera Flutter. Fui el único desarrollador freelance, responsable de la planificación, el panel y la API Laravel, la app y la entrega técnica. Tres decisiones guiaron el MVP: una identidad de cliente con membresías independientes por empresa; un historial de puntos que se corrige mediante nuevos ajustes, sin sobrescribir movimientos; y operaciones en caja a cargo del personal, mientras el cliente consulta sus saldos y recompensas. Las promociones generales y de cumpleaños se incorporaron en iteraciones posteriores. El periodo presentado es junio–septiembre de 2026; las capturas y el video promocional conceptual corresponden a trabajo posterior de octubre de 2026 y utilizan datos demostrativos.",
     "description": "Desarrollo integral de una plataforma de fidelización: administración de negocios en Laravel, API REST protegida y billetera Flutter para tarjetas, puntos, recompensas y promociones.",
