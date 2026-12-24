@@ -1,20 +1,30 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { filterProjectsBySource, selectFeaturedProjects } from "../src/components/Projects/quickViewUtils.ts";
-
-test("featured projects keep the requested order and skip missing entries", () => {
-  const projects = [{ name: "B", source: "personal" }, { name: "A", source: "experience" }];
-  assert.deepEqual(selectFeaturedProjects(projects, ["A", "missing", "B"]).map(project => project.name), ["A", "B"]);
-  assert.deepEqual(filterProjectsBySource(projects, "experience").map(project => project.name), ["A"]);
-});
 import { buildProjects } from "../src/content/portfolio/projectUtils.ts";
+import { filterProjectsBySource, groupProjectsByYear } from "../src/components/Projects/quickViewUtils.ts";
 
-test("documented Git dates and translated diagrams stay scoped to their projects", () => {
+test("professional projects stay in source order within each year", () => {
+  const projects = [
+    { name: "Older", source: "experience", end_date: "2025-11-19" },
+    { name: "Personal", source: "personal", start_date: "2026-11-19" },
+    { name: "A", source: "experience", end_date: "2026-12-22" },
+    { name: "B", source: "experience", start_date: "2026-06-10" },
+  ];
+  const professional = filterProjectsBySource(projects, "experience");
+  assert.deepEqual(groupProjectsByYear(professional), [
+    ["2026", [projects[2], projects[3]]],
+    ["2025", [projects[0]]],
+  ]);
+});
+
+test("documented Git dates, translated titles and diagrams stay scoped to their projects", () => {
   const source = [
     { name: "Demo", description: "Demo", role: "Developer", date_source: "git", media: [{ type: "image", url: "es.svg" }] },
     { name: "Other", description: "Other", role: "Developer", media: [] },
   ];
-  const projects = buildProjects(source, { Demo: { mediaUrls: ["en.svg"] } }, "experience");
+  const projects = buildProjects(source, { Demo: { name: "Ejemplo", mediaUrls: ["en.svg"] } }, "experience");
+  assert.equal(projects[0].name, "Ejemplo");
+  assert.equal(projects[1].name, "Other");
   assert.equal(projects[0].date_source, "git");
   assert.equal(projects[0].media[0].url, "en.svg");
   assert.equal(projects[1].date_source, undefined);

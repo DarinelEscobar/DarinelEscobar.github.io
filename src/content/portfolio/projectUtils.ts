@@ -6,7 +6,7 @@ interface RawProjectData {
   project_overview?: string;
   description: string;
   role: string;
-  technologies?: Record<string, string[]>;
+  technologies?: Partial<Record<string, string[]>>;
   start_date?: string;
   end_date?: string;
   date_source?: string;
@@ -21,6 +21,7 @@ interface RawProjectData {
 }
 
 export interface ProjectTranslation {
+  name?: string;
   Project_Overview?: string;
   description?: string;
   role?: string;
@@ -98,11 +99,14 @@ export function buildProjects(
 ): ProjectData[] {
   return rawProjects.map((project) => {
     const translatedProject = translations[project.name];
-    const technologies = translatedProject?.technologies ?? project.technologies;
+    const categories = translatedProject?.technologies ?? project.technologies;
+    const technologies = categories && Object.fromEntries(
+      Object.entries(categories).filter((entry): entry is [string, string[]] => entry[1] !== undefined)
+    );
 
     return {
       source,
-      name: project.name,
+      name: translatedProject?.name ?? project.name,
       Project_Overview:
         translatedProject?.Project_Overview ??
         project.Project_Overview ??

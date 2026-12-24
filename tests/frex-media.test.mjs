@@ -16,7 +16,7 @@ test('FREX keeps an image cover and an accessible promotional video with matchin
   const toSeconds = stamp => stamp.split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
   const tracks = [video.captions, video.subtitles].map(file => {
     assert.ok(file);
-    const text = fs.readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8');
+    const text = fs.readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
     assert.ok(text.startsWith('WEBVTT\n'));
     const cues = [...text.matchAll(/(\d{2}:\d{2}:\d{2}\.\d{3}) --> (\d{2}:\d{2}:\d{2}\.\d{3})\n([^\n]+)/gu)];
     assert.equal(cues.length, 9);
