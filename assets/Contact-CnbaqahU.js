@@ -1,0 +1,1 @@
+import{j as t,H as r}from"./index-Jna5twYx.js";import s from"./ContactMe-BiwyGab3.js";import"./index-C_q8Yc3S.js";const m=()=>t.jsxs("main",{className:"relative bg-whi  scroll-smooth text-dar",children:[t.jsx(r,{}),t.jsx(s,{})]});export{m as default};
