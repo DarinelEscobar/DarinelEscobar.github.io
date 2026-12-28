@@ -45,3 +45,8 @@ export function groupProjectsByYear(projects: ProjectData[]) {
 
   return Array.from(groupedProjects.entries()).sort(([yearA], [yearB]) => yearB.localeCompare(yearA));
 }
+
+export function selectFeaturedProjects(projects: ProjectData[], names: string[]): ProjectData[] {
+  const byName = new Map(projects.map(project => [project.name, project]));
+  return names.flatMap(name => byName.get(name) ?? []);
+}

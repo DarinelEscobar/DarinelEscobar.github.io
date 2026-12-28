@@ -53,7 +53,7 @@ const MediaGallery: React.FC<MediaGalleryProps> = ({ media, currentImageIndex, s
 
   const mediaContent = (fullscreen: boolean) => (
     <div tabIndex={fullscreen && isZoomed ? 0 : undefined}
-      className={fullscreen ? "flex min-h-0 flex-1 overflow-auto rounded-lg bg-gray-100 dark:bg-gray-900" : "flex h-[min(60vh,34rem)] items-center justify-center overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-900"}>
+      className={fullscreen ? "flex min-h-0 flex-1 overflow-auto rounded-lg bg-black/5 dark:bg-white/5" : "flex h-[min(60vh,34rem)] items-center justify-center overflow-hidden rounded-lg bg-black/5 dark:bg-white/5"}>
       {currentMedia?.type === "video" ? (
         <video key={currentMedia.url} controls playsInline preload="none"
           poster={currentMedia.poster ? getAssetImage(currentMedia.poster) : undefined}
@@ -76,35 +76,35 @@ const MediaGallery: React.FC<MediaGalleryProps> = ({ media, currentImageIndex, s
   );
 
   const navigation = (
-    <div className="flex items-center justify-center gap-4">
-      <Button type="button" variant="outline" size="sm" className="bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900" aria-label={projects.previousImageLabel} onClick={prevImage}><ChevronLeft className="h-5 w-5" /></Button>
+    <div className="flex items-center justify-center gap-2 sm:gap-4">
+      <Button type="button" variant="outline" size="icon" className="h-11 w-11 rounded-full bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900" aria-label={projects.previousImageLabel} onClick={prevImage}><ChevronLeft className="h-5 w-5" /></Button>
       <span className="min-w-12 text-center text-sm font-medium">{currentImageIndex + 1} / {media.length}</span>
-      <Button type="button" variant="outline" size="sm" className="bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900" aria-label={projects.nextImageLabel} onClick={nextImage}><ChevronRight className="h-5 w-5" /></Button>
+      <Button type="button" variant="outline" size="icon" className="h-11 w-11 rounded-full bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900" aria-label={projects.nextImageLabel} onClick={nextImage}><ChevronRight className="h-5 w-5" /></Button>
     </div>
   );
 
   return (
-    <section className="container relative mx-auto px-4 pb-20">
-      <h2 className="mb-8 text-center font-cor text-3xl font-bold text-dar">{projects.multimediaMaterialLabel}</h2>
-      <div className="mx-auto max-w-6xl rounded-xl border border-black/10 bg-white/50 p-3 shadow-lg dark:border-white/10 dark:bg-white/5 sm:p-4">
+    <section className="shell relative border-t border-[var(--rule)] pb-20 pt-10 sm:pt-14">
+      <h2 className="section-title mb-6">{projects.multimediaMaterialLabel}</h2>
+      <div className="rounded-xl border border-[var(--rule)] p-3 sm:p-4">
         <div {...handlers}>{isFullscreen ? <div className="h-[min(60vh,34rem)]" /> : mediaContent(false)}</div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="min-w-0 flex-1 text-sm leading-relaxed text-dar">
+          <div className="min-w-0 basis-full text-sm leading-relaxed md:flex-1">
             <p>{currentMedia?.description}</p>
-            {imageDimensions && <p className="text-gray-500">{imageDimensions.width}x{imageDimensions.height}px</p>}
+            {imageDimensions && <p className="text-[var(--muted-ink)]">{imageDimensions.width}x{imageDimensions.height}px</p>}
           </div>
           {navigation}
-          <Button ref={expandRef} type="button" variant="outline" size="sm" className="bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900"
+          <Button ref={expandRef} type="button" variant="outline" size="icon" className="h-11 w-11 rounded-full bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900"
             aria-label={language === "es" ? "Ampliar contenido" : "Expand media"}
             onClick={() => setIsFullscreen(true)}><Expand className="h-5 w-5" /></Button>
         </div>
       </div>
-      <div className="mx-auto mt-5 grid max-w-6xl grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5">
+      <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5">
         {media.map((item, index) => (
           <button key={index} type="button" aria-pressed={index === currentImageIndex}
             aria-label={item.description || `${projects.multimediaMaterialLabel} ${index + 1}`}
             onClick={() => setCurrentImageIndex(index)}
-            className={`aspect-[4/3] overflow-hidden rounded-lg border-2 bg-gray-100 transition-colors dark:bg-gray-900 ${index === currentImageIndex ? "border-blue-500" : "border-transparent hover:border-blue-300"}`}>
+            className={`aspect-[4/3] overflow-hidden rounded-lg border-2 bg-gray-100 transition-colors dark:bg-gray-900 ${index === currentImageIndex ? "border-[var(--accent-mark)]" : "border-transparent hover:border-[var(--muted-ink)]"}`}>
             {item.type === "video" && !item.poster ? <span>Video</span> :
               <img src={getAssetImage(item.type === "video" ? item.poster! : item.url)} alt="" loading="lazy" className="h-full w-full object-contain" />}
           </button>
@@ -125,8 +125,8 @@ const MediaGallery: React.FC<MediaGalleryProps> = ({ media, currentImageIndex, s
           <div className="flex items-center justify-between gap-3">
             <p className="min-w-0 max-h-20 overflow-auto text-sm leading-relaxed">{currentMedia?.description}</p>
             <div className="flex shrink-0 gap-2">
-              {currentMedia?.type !== "video" && <Button type="button" variant="outline" size="sm" className="bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900" aria-label={isZoomed ? (language === "es" ? "Reducir imagen" : "Zoom out") : (language === "es" ? "Acercar imagen" : "Zoom in")} aria-pressed={isZoomed} onClick={() => setIsZoomed(!isZoomed)}>{isZoomed ? <ZoomOut className="h-5 w-5" /> : <ZoomIn className="h-5 w-5" />}</Button>}
-              <Button ref={closeRef} type="button" variant="outline" size="sm" className="bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900" aria-label={language === "es" ? "Cerrar vista ampliada" : "Close expanded view"} onClick={closeFullscreen}><Minimize className="h-5 w-5" /></Button>
+              {currentMedia?.type !== "video" && <Button type="button" variant="outline" size="icon" className="h-11 w-11 rounded-full bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900" aria-label={isZoomed ? (language === "es" ? "Reducir imagen" : "Zoom out") : (language === "es" ? "Acercar imagen" : "Zoom in")} aria-pressed={isZoomed} onClick={() => setIsZoomed(!isZoomed)}>{isZoomed ? <ZoomOut className="h-5 w-5" /> : <ZoomIn className="h-5 w-5" />}</Button>}
+              <Button ref={closeRef} type="button" variant="outline" size="icon" className="h-11 w-11 rounded-full bg-white text-gray-900 hover:bg-gray-100 hover:text-gray-900" aria-label={language === "es" ? "Cerrar vista ampliada" : "Close expanded view"} onClick={closeFullscreen}><Minimize className="h-5 w-5" /></Button>
             </div>
           </div>
           {mediaContent(true)}

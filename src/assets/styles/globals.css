@@ -36,10 +36,17 @@
 
 @layer base {
   :root {
-    --whi: 236, 235, 235;
-    --5whi: 236, 235, 235, 0.5;
-    --dar: 22, 19, 16;
-    --5dar: 22, 19, 16, 0.5;
+    --paper: rgb(var(--whi));
+    --ink: rgb(var(--dar));
+    --muted-ink: #595a54;
+    --rule: #d8d7cf;
+    --accent-mark: #df532e;
+    --accent-ink: #af3619;
+    --header-height: 5rem;
+    --whi: 249, 248, 243;
+    --5whi: 249, 248, 243, 0.5;
+    --dar: 30, 31, 28;
+    --5dar: 30, 31, 28, 0.5;
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --border: 240 5.9% 90%;
@@ -66,10 +73,15 @@
   }
 
   .dark {
-    --whi: 22, 19, 16;
-    --5whi: 22, 19, 16, 0.5;
-    --dar: 236, 235, 235;
-    --5dar: 236, 235, 235, 0.5;
+    color-scheme: dark;
+    --muted-ink: #c0c0b8;
+    --rule: #42443f;
+    --accent-mark: #ff7751;
+    --accent-ink: #ff916f;
+    --whi: 25, 26, 24;
+    --5whi: 25, 26, 24, 0.5;
+    --dar: 249, 248, 243;
+    --5dar: 249, 248, 243, 0.5;
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
     --border: 240 3.7% 15.9%;
@@ -95,87 +107,28 @@
   }
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html, body {
-  @apply m-0 h-full w-full overflow-x-visible bg-whi p-0;
-}
-
-#root {
-  @apply relative;
-}
-
 @layer base {
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground;
+    color: var(--ink);
+    background-color: var(--paper);
+    font-family: "Lato", sans-serif;
   }
 
-  *::-webkit-scrollbar {
-    display: none;
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
-  * {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
   }
-}
-
-.theme-transition {
-  transition:
-    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    fill 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.custom-title {
-  font-size: 13vw;
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-align: center;
-}
-
-.custom-paragraph {
-  font-size: 4vw;
-  text-align: center;
-  margin-top: 1rem;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.custom-contactme {
-  font-size: clamp(5rem, 8.8vw, 10.5rem);
-  line-height: 0.9;
-  white-space: nowrap;
-  overflow: hidden;
-  text-align: center;
-  max-width: 100%;
-}
-
-.custom-contactme--compact {
-  font-size: clamp(4.25rem, 6.6vw, 8.25rem);
-  letter-spacing: 0.015em;
-}
-
-.custom-contactmail {
-  font-size: 2.6vw;
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-align: center;
 }
 
 :focus-visible {
-  outline: 3px solid #b96743;
+  outline: 3px solid var(--accent-ink);
   outline-offset: 4px;
 }
 

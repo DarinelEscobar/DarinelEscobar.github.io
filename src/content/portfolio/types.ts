@@ -106,9 +106,7 @@ export interface UiCopy {
     duration: string;
   };
   header: {
-    locationLabel: string;
     navigationLabel: string;
-    themeLabel: string;
     languageLabel: string;
     menuLabel: string;
     closeLabel: string;
@@ -117,54 +115,33 @@ export interface UiCopy {
     navigationLinks: PortfolioLink[];
   };
   home: {
-    about: {
-      line1Prefix: string;
-      line1Highlight: string;
-      line1Suffix: string;
-      line2Prefix: string;
-      line2Highlight: string;
-      line2Suffix: string;
-      line3Prefix: string;
-      line3Highlight: string;
-      line3Suffix: string;
-      line4Prefix: string;
-      line4Highlight: string;
-      line4Suffix: string;
-      notePrefix: string;
-      noteHighlightOne: string;
-      noteMiddle: string;
-      noteHighlightTwo: string;
-      noteSuffix: string;
-    };
+    intro: string;
+    viewProjects: string;
+    contact: string;
+    featured: string;
+    viewAll: string;
+    about: string;
     skills: {
       titlePrefix: string;
       titleHighlight: string;
-      subtitle: string;
       sectionTitles: Record<string, string>;
     };
   };
   contact: {
     title: string;
-    subtitle: string;
   };
   footer: {
     topLabel: string;
-    copyrightLabel: string;
-    quickJumpLabel: string;
-    ascendLabel: string;
-    contactInfoLabel: string;
-    craftedByLabel: string;
   };
   projects: {
+    title: string;
+    undated: string;
     exploreProjectLabel: string;
     viewRepositoryLabel: string;
     allProjectsFilterLabel: string;
     realExperienceFilterLabel: string;
+    professionalProjectBadgeLabel: string;
     personalProjectBadgeLabel: string;
-    yearColumnLabel: string;
-    projectColumnLabel: string;
-    previewColumnLabel: string;
-    actionColumnLabel: string;
     openProjectDetailsLabel: string;
     noProjectsAvailableLabel: string;
     noImageAvailableLabel: string;

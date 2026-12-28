@@ -25,7 +25,7 @@ resumeEn.professional_summary = {
 
 const resumeEs = cloneResumeData();
 resumeEs.personal_info.rol = "Ingeniero de Software";
-resumeEs.personal_info.location = "Mexico";
+resumeEs.personal_info.location = "México";
 resumeEs.professional_summary = {
   summary: "Soy Darinel, un ingeniero de software versátil que disfruta el desarrollo full-stack y la resolución de problemas.",
   note: "Siempre con ganas de aprender y crecer, disfruto enfrentar nuevos desafíos y ampliar mis habilidades.",

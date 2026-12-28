@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
 import type { ProjectData } from "@/content/portfolio/types";
 import HeroSection from "./HeroSection";
 import ProjectDetails from "./ProjectDetails";
@@ -14,15 +13,6 @@ interface DetailsProjectsProps {
   projectIndex: number;
   onClose: () => void;
 }
-
-const modalVariants = {
-  hidden: { opacity: 0, scale: 0.85 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-};
 
 const DetailsProjects: React.FC<DetailsProjectsProps> = ({
   projects,
@@ -65,7 +55,7 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
         container.scrollTop + Math.max(container.clientHeight * 0.65, 320),
         container.scrollHeight
       ),
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   };
 
@@ -112,48 +102,33 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
   return (
     <dialog
       ref={dialogRef}
-      className="fixed inset-0 z-50 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-transparent p-0"
+      className="fixed inset-0 z-50 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-[var(--paper)] p-0 text-[var(--ink)]"
       aria-label={`${language === "es" ? "Proyecto" : "Project"}: ${project.name}`}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
       }}
     >
-      <div ref={scrollContainerRef} className="h-full w-full overflow-y-auto bg-black/70 overscroll-contain">
-       <motion.div
-        ref={contentRef}
-        className="min-h-full w-full"
-        variants={modalVariants}
-        initial="hidden"
-        animate="visible"
-       >
+      <div ref={scrollContainerRef} className="h-full w-full overflow-y-auto overscroll-contain">
         <button
           type="button"
           autoFocus
           onClick={onClose}
           aria-label={language === "es" ? "Cerrar detalle del proyecto" : "Close project details"}
-          className="fixed right-4 top-4 z-50 rounded-full border border-black/5 bg-white/90 p-2 text-dar shadow-lg shadow-black/[0.15] transition-colors hover:bg-white dark:border-white/10 dark:bg-gray-800/[0.85] dark:shadow-black/50 dark:hover:bg-gray-700"
+          className="fixed right-4 top-4 z-50 grid h-11 w-11 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
         >
-          <X className="h-5 w-5" />
+          <X aria-hidden="true" size={20} />
         </button>
 
-        <div className="min-h-screen bg-whi text-dar">
+        <div ref={contentRef}>
           <HeroSection project={project} />
 
-          <section className="px-4 py-24">
-            <div className="container mx-auto grid gap-12 lg:grid-cols-3">
-              <ProjectDetails
-                project={{
-                  ...project,
-                  responsibilities: project.responsibilities || [],
-                  achievements: project.achievements || [],
-                }}
-              />
-              <TechnicalSidebar project={project} />
-            </div>
-          </section>
+          <div className="shell grid gap-10 py-10 sm:py-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16 lg:py-20">
+            <ProjectDetails project={project} />
+            <TechnicalSidebar project={project} />
+          </div>
 
-          {project.media && project.media.length > 0 && (
+          {project.media.length > 0 && (
             <MediaGallery
               media={project.media}
               currentImageIndex={currentImageIndex}
@@ -161,16 +136,13 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
             />
           )}
         </div>
-       </motion.div>
 
-      <AnimatePresence>
         {showScrollHint && (
           <ScrollIndicator
-            containerRef={scrollContainerRef}
+            text={language === "es" ? "Desplazar para continuar" : "Scroll to continue"}
             onClick={handleScrollHintClick}
           />
         )}
-      </AnimatePresence>
       </div>
     </dialog>
   );

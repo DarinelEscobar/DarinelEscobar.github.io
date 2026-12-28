@@ -1,132 +1,59 @@
-import React from "react";
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { getAssetImage } from "./utils";
-import { motion } from "framer-motion";
 import type { ProjectData } from "@/content/portfolio/types";
-import { usePortfolioContent } from "@/lib/portfolioContent";
+import { useUiCopy } from "@/lib/portfolioContent";
+import { getAssetImage } from "./utils";
 
-interface HeroSectionProps {
-  project: ProjectData;
-}
-
-// Contenedor para animación escalonada (cada hijo se revelará en cadena)
-const containerVariants = {
-  hidden: { opacity: 0, rotateX: 15, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    rotateX: 0,
-    scale: 1,
-    transition: {
-      type: "spring",
-      damping: 14,
-      stiffness: 90,
-      // Animaciones hijas escalonadas
-      staggerChildren: 0.12,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-// Cada elemento hijo con un suave movimiento “spring”
-const childVariants = {
-  hidden: { y: 40, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      type: "spring",
-      damping: 15,
-      stiffness: 100,
-    },
-  },
-};
-
-const HeroSection: React.FC<HeroSectionProps> = ({ project }) => {
-  const {
-    ui: { projects },
-  } = usePortfolioContent();
+function HeroSection({ project }: { project: ProjectData }) {
+  const { projects } = useUiCopy();
   const heroMedia = project.media[0];
   const heroImage = heroMedia?.type === "video" ? heroMedia.poster : heroMedia?.url;
 
   return (
-    <motion.section
-      className="flex min-h-[50vh] items-center px-4 py-16 sm:py-20"
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: false, amount: 0.2 }}
-    >
-      <div className="flex lg:flex-row flex-col items-center gap-12 mx-auto container">
-        {/* Información principal del proyecto */}
-        <motion.div
-          className="space-y-8 w-full lg:w-1/2"
-          variants={childVariants}
-        >
-          <motion.h1
-            className="font-cor font-bold text-dar text-4xl md:text-5xl leading-tight"
-            variants={childVariants}
-          >
-            {project.name}
-          </motion.h1>
+    <section className="shell grid items-center gap-8 border-b border-[var(--rule)] pb-10 pt-20 sm:pb-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
+      <div className="min-w-0">
+        {project.quick_view?.impact_label && (
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.15em] text-[var(--accent-ink)]">
+            {project.quick_view.impact_label}
+          </p>
+        )}
+        <h1 className="text-balance font-cor text-[clamp(2.5rem,5vw,4.75rem)] font-semibold leading-none tracking-tight [overflow-wrap:anywhere]">
+          {project.name}
+        </h1>
+        <p className="mt-5 max-w-prose text-base leading-relaxed text-[var(--muted-ink)] sm:text-lg sm:leading-relaxed">
+          {project.description}
+        </p>
 
-          <motion.p
-            className="font-lat text-dar text-lg md:text-xl leading-relaxed"
-            variants={childVariants}
-          >
-            {project.description}
-          </motion.p>
-
-          <motion.div
-            className="flex sm:flex-row flex-col gap-4"
-            variants={childVariants}
-          >
+        {(project.url || project.repository) && (
+          <div className="mt-7 flex flex-wrap gap-3">
             {project.url && (
-              <Button
-                size="lg"
-                className="bg-blue-500 hover:bg-blue-600 dark:hover:bg-blue-700 dark:bg-blue-600 px-8 py-6 w-full sm:w-auto text-whi text-lg"
-                onClick={() => window.open(project.url, "_blank")}
-              >
+              <a className="action-link" href={project.url} target="_blank" rel="noopener noreferrer">
                 {projects.exploreProjectLabel}
-              </Button>
+                <ArrowUpRight aria-hidden="true" size={18} />
+              </a>
             )}
             {project.repository && (
-              <Button
-                size="lg"
-                className="flex items-center gap-2 bg-dar hover:bg-5dar dark:hover:bg-gray-700 dark:bg-gray-800 px-8 py-6 w-full sm:w-auto text-whi text-lg"
-                onClick={() => window.open(project.repository, "_blank")}
-              >
+              <a className="action-link secondary" href={project.repository} target="_blank" rel="noopener noreferrer">
                 {projects.viewRepositoryLabel}
-                <ArrowUpRight className="w-5 h-5" />
-              </Button>
-            )}
-          </motion.div>
-        </motion.div>
-
-        {/* Imagen principal del proyecto */}
-        <motion.div
-          className="group relative w-full lg:w-1/2"
-          variants={childVariants}
-        >
-          <div className={`mx-auto flex max-w-full items-center justify-center overflow-hidden rounded-xl border border-5whi bg-white/50 shadow-xl dark:border-5dar dark:bg-black/10 ${heroImage ? "w-fit" : "h-[min(55vh,32rem)] w-full"}`}>
-            {heroImage ? (
-              <motion.img
-                src={getAssetImage(heroImage)}
-                alt={heroMedia?.description || projects.multimediaMaterialLabel}
-                width={800}
-                height={500}
-                className="block h-auto w-auto max-h-[min(55vh,32rem)] max-w-full object-contain"
-              />
-            ) : (
-              <div className="flex justify-center items-center bg-5whi dark:bg-5dar w-full h-full">
-                <p className="text-5dar dark:text-5whi">{projects.noImageAvailableLabel}</p>
-              </div>
+                <ArrowUpRight aria-hidden="true" size={18} />
+              </a>
             )}
           </div>
-        </motion.div>
+        )}
       </div>
-    </motion.section>
+
+      {heroImage ? (
+        <img
+          src={getAssetImage(heroImage)}
+          alt={heroMedia.description || projects.multimediaMaterialLabel}
+          width={800}
+          height={500}
+          className="mx-auto h-auto max-h-[min(55vh,32rem)] w-auto max-w-full rounded-xl object-contain"
+        />
+      ) : (
+        <p className="text-center text-[var(--muted-ink)]">{projects.noImageAvailableLabel}</p>
+      )}
+    </section>
   );
-};
+}
 
 export default HeroSection;

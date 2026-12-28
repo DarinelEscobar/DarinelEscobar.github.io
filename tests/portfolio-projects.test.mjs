@@ -1,7 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildProjects } from "../src/content/portfolio/projectUtils.ts";
-import { filterProjectsBySource, groupProjectsByYear } from "../src/components/Projects/quickViewUtils.ts";
+import { filterProjectsBySource, groupProjectsByYear, selectFeaturedProjects } from "../src/components/Projects/quickViewUtils.ts";
+
+test("featured work follows the chosen order and skips missing projects", () => {
+  const projects = [{ name: "B" }, { name: "C" }, { name: "A" }];
+  assert.deepEqual(selectFeaturedProjects(projects, ["A", "missing", "B"]), [projects[2], projects[0]]);
+});
 
 test("professional projects stay in source order within each year", () => {
   const projects = [

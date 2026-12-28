@@ -1,25 +1,20 @@
-// src/components/Header/hooks/useCurrentTime.ts
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const useCurrentTime = (locale = "en-US") => {
   const [currentTime, setCurrentTime] = useState(() => new Date());
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-
-    return () => clearInterval(interval);
+    const interval = setInterval(() => setCurrentTime(new Date()), 1000);
+    return () => window.clearInterval(interval);
   }, []);
 
-  const formattedTime = currentTime.toLocaleTimeString(locale, {
+  return currentTime.toLocaleTimeString(locale, {
+    timeZone: "America/Mexico_City",
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
-    hour12: true,
+    hourCycle: "h23",
   });
-
-  return formattedTime;
 };
 
 export default useCurrentTime;
