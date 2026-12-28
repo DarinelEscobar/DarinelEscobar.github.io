@@ -140,6 +140,7 @@ export interface UiCopy {
     viewRepositoryLabel: string;
     allProjectsFilterLabel: string;
     realExperienceFilterLabel: string;
+    personalProjectsFilterLabel: string;
     professionalProjectBadgeLabel: string;
     personalProjectBadgeLabel: string;
     openProjectDetailsLabel: string;

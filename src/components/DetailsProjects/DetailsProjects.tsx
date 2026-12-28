@@ -4,7 +4,6 @@ import type { ProjectData } from "@/content/portfolio/types";
 import HeroSection from "./HeroSection";
 import ProjectDetails from "./ProjectDetails";
 import TechnicalSidebar from "./TechnicalSidebar";
-import MediaGallery from "./MediaGallery";
 import ScrollIndicator from "./ScrollIndicator";
 import { usePortfolioContent } from "@/lib/portfolioContent";
 
@@ -19,16 +18,17 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
   projectIndex,
   onClose,
 }) => {
+  const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showScrollHint, setShowScrollHint] = useState(false);
   const { language } = usePortfolioContent();
 
   useEffect(() => {
     const dialog = dialogRef.current;
     dialog?.showModal();
+    closeRef.current?.focus({ preventScroll: true });
     return () => dialog?.close();
   }, []);
 
@@ -89,10 +89,6 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
     };
   }, [projectIndex, updateScrollHint]);
 
-  useEffect(() => {
-    setCurrentImageIndex(0);
-  }, [projectIndex]);
-
   if (projectIndex < 0 || projectIndex >= projects.length) {
     return null;
   }
@@ -112,7 +108,7 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
       <div ref={scrollContainerRef} className="h-full w-full overflow-y-auto overscroll-contain">
         <button
           type="button"
-          autoFocus
+          ref={closeRef}
           onClick={onClose}
           aria-label={language === "es" ? "Cerrar detalle del proyecto" : "Close project details"}
           className="fixed right-4 top-4 z-50 grid h-11 w-11 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
@@ -127,14 +123,6 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
             <ProjectDetails project={project} />
             <TechnicalSidebar project={project} />
           </div>
-
-          {project.media.length > 0 && (
-            <MediaGallery
-              media={project.media}
-              currentImageIndex={currentImageIndex}
-              setCurrentImageIndex={setCurrentImageIndex}
-            />
-          )}
         </div>
 
         {showScrollHint && (

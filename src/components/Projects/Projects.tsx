@@ -1,4 +1,4 @@
-import { Suspense, lazy, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { usePortfolioContent } from "@/lib/portfolioContent";
@@ -18,11 +18,16 @@ export default function Projects({ layoutMode = "page" }: { layoutMode?: Project
   const { projects, ui } = usePortfolioContent();
   const [sourceFilter, setSourceFilter] = useState<ProjectsSourceFilterMode>("all");
   const [expandedProjectIndex, setExpandedProjectIndex] = useState<number | null>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const featured = layoutMode === "section";
   const visibleProjects = featured
     ? selectFeaturedProjects(projects, featuredNames)
     : filterProjectsBySource(projects, sourceFilter);
+
+  useEffect(() => {
+    titleRef.current?.focus({ preventScroll: true });
+  }, []);
 
   function handleCloseDetails() {
     setExpandedProjectIndex(null);
@@ -41,10 +46,10 @@ export default function Projects({ layoutMode = "page" }: { layoutMode?: Project
           </>
         ) : (
           <>
-            <h1>{ui.projects.title}<span>.</span></h1>
+            <h1 ref={titleRef} tabIndex={-1}>{ui.projects.title}<span>.</span></h1>
             <ProjectsSourceFilter
-              allProjectsLabel={ui.projects.allProjectsFilterLabel}
-              realExperienceLabel={ui.projects.realExperienceFilterLabel}
+              projects={projects}
+              copy={ui.projects}
               value={sourceFilter}
               onChange={setSourceFilter}
             />

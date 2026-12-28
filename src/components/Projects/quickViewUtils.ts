@@ -1,7 +1,7 @@
-import type { ProjectData } from "@/content/portfolio/types";
+import type { ProjectData, ProjectSource } from "@/content/portfolio/types";
 
 export type ProjectsLayoutMode = "section" | "page";
-export type ProjectsSourceFilterMode = "all" | "experience";
+export type ProjectsSourceFilterMode = "all" | ProjectSource;
 
 export function getProjectYear(project: ProjectData): string {
   const dateCandidate = project.end_date ?? project.start_date;
@@ -29,7 +29,7 @@ export function filterProjectsBySource(
     return projects;
   }
 
-  return projects.filter((project) => project.source === "experience");
+  return projects.filter((project) => project.source === filterMode);
 }
 
 export function groupProjectsByYear(projects: ProjectData[]) {

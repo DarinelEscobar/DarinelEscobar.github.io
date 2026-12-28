@@ -309,11 +309,13 @@
   margin-bottom: 1.8rem;
 }
 
-#featured:focus {
+#featured:focus,
+.catalog h1:focus {
   outline: none;
 }
 
 .view-all {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: .55rem;
@@ -456,6 +458,7 @@
 
 .project-filter {
   display: flex;
+  flex-wrap: wrap;
   gap: .4rem;
 }
 
@@ -465,6 +468,13 @@
   padding: .6rem 1.15rem;
   font-size: .95rem;
   min-height: 44px;
+}
+
+.project-filter button span {
+  margin-left: .35em;
+  font-size: .85em;
+  font-variant-numeric: tabular-nums;
+  opacity: .8;
 }
 
 .project-filter button:hover {
@@ -662,6 +672,10 @@
     max-width: 92%;
   }
 
+  .project-filter button {
+    padding-inline: .8rem;
+  }
+
   .catalog .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -811,6 +825,16 @@
     flex-direction: column;
     align-items: start;
     gap: 1.25rem;
+  }
+
+  .project-filter {
+    width: 100%;
+    gap: .3rem;
+  }
+
+  .project-filter button {
+    padding-inline: clamp(.35rem, 1.9vw, .8rem);
+    font-size: clamp(.75rem, 3.65vw, .95rem);
   }
 
   .project-year {

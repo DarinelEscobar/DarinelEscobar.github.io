@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import { useLayoutEffect } from "react";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -8,10 +8,11 @@ import Project from "@/pages/Project/Project";
 
 export default function AppRoutes() {
   const location = useLocation();
+  const navigation = useNavigationType();
 
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.key]);
+    if (navigation !== "POP") window.scrollTo(0, 0);
+  }, [location.key, navigation]);
 
   return (
     <>

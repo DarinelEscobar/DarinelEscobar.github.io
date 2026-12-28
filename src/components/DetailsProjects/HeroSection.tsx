@@ -1,15 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectData } from "@/content/portfolio/types";
 import { useUiCopy } from "@/lib/portfolioContent";
-import { getAssetImage } from "./utils";
+import MediaGallery from "./MediaGallery";
 
 function HeroSection({ project }: { project: ProjectData }) {
   const { projects } = useUiCopy();
-  const heroMedia = project.media[0];
-  const heroImage = heroMedia?.type === "video" ? heroMedia.poster : heroMedia?.url;
 
   return (
-    <section className="shell grid items-center gap-8 border-b border-[var(--rule)] pb-10 pt-20 sm:pb-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
+    <section className="shell grid items-center gap-8 border-b border-[var(--rule)] pb-10 pt-20 sm:pb-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:py-16">
       <div className="min-w-0">
         {project.quick_view?.impact_label && (
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.15em] text-[var(--accent-ink)]">
@@ -41,14 +39,8 @@ function HeroSection({ project }: { project: ProjectData }) {
         )}
       </div>
 
-      {heroImage ? (
-        <img
-          src={getAssetImage(heroImage)}
-          alt={heroMedia.description || projects.multimediaMaterialLabel}
-          width={800}
-          height={500}
-          className="mx-auto h-auto max-h-[min(55vh,32rem)] w-auto max-w-full rounded-xl object-contain"
-        />
+      {project.media.length ? (
+        <MediaGallery key={project.name} media={project.media} />
       ) : (
         <p className="text-center text-[var(--muted-ink)]">{projects.noImageAvailableLabel}</p>
       )}

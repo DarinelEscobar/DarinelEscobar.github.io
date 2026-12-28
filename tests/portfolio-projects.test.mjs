@@ -22,6 +22,16 @@ test("professional projects stay in source order within each year", () => {
   ]);
 });
 
+test("the personal filter selects only personal work without changing the full catalog", () => {
+  const items = [
+    { name: "A", source: "personal" },
+    { name: "B", source: "experience" },
+    { name: "C", source: "personal" },
+  ];
+  assert.deepEqual(filterProjectsBySource(items, "personal"), [items[0], items[2]]);
+  assert.deepEqual(filterProjectsBySource(items, "all"), items);
+});
+
 test("documented Git dates, translated titles and diagrams stay scoped to their projects", () => {
   const source = [
     { name: "Demo", description: "Demo", role: "Developer", date_source: "git", media: [{ type: "image", url: "es.svg" }] },
