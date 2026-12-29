@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { ProjectData } from "@/content/portfolio/types";
+import useReveal from "@/hooks/useReveal";
+import "./details.css";
 import HeroSection from "./HeroSection";
 import ProjectDetails from "./ProjectDetails";
 import TechnicalSidebar from "./TechnicalSidebar";
@@ -8,16 +10,15 @@ import ScrollIndicator from "./ScrollIndicator";
 import { usePortfolioContent } from "@/lib/portfolioContent";
 
 interface DetailsProjectsProps {
-  projects: ProjectData[];
-  projectIndex: number;
+  project: ProjectData;
   onClose: () => void;
 }
 
 const DetailsProjects: React.FC<DetailsProjectsProps> = ({
-  projects,
-  projectIndex,
+  project,
   onClose,
 }) => {
+  const closing = useRef(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
@@ -31,6 +32,8 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
     closeRef.current?.focus({ preventScroll: true });
     return () => dialog?.close();
   }, []);
+
+  const bodyRef = useReveal<HTMLDivElement>();
 
   const updateScrollHint = useCallback(() => {
     const container = scrollContainerRef.current;
@@ -87,29 +90,39 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
       window.removeEventListener("resize", updateScrollHint);
       resizeObserver?.disconnect();
     };
-  }, [projectIndex, updateScrollHint]);
+  }, [updateScrollHint]);
 
-  if (projectIndex < 0 || projectIndex >= projects.length) {
-    return null;
+  function dismiss() {
+    if (closing.current) return;
+    closing.current = true;
+    const dialog = dialogRef.current;
+    if (!dialog?.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onClose();
+      return;
+    }
+    const fade = dialog.animate(
+      [{ opacity: 1 }, { opacity: 0, transform: "translateY(8px)" }],
+      { duration: 160, easing: "ease-in", fill: "forwards" }
+    );
+    fade.finished.then(onClose, onClose);
   }
-
-  const project = projects[projectIndex];
 
   return (
     <dialog
       ref={dialogRef}
-      className="fixed inset-0 z-50 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-[var(--paper)] p-0 text-[var(--ink)]"
+      className="project-sheet fixed inset-0 z-50 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-[var(--paper)] p-0 text-[var(--ink)]"
       aria-label={`${language === "es" ? "Proyecto" : "Project"}: ${project.name}`}
       onCancel={(event) => {
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
-        onClose();
+        dismiss();
       }}
     >
       <div ref={scrollContainerRef} className="h-full w-full overflow-y-auto overscroll-contain">
         <button
           type="button"
           ref={closeRef}
-          onClick={onClose}
+          onClick={dismiss}
           aria-label={language === "es" ? "Cerrar detalle del proyecto" : "Close project details"}
           className="fixed right-4 top-4 z-50 grid h-11 w-11 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
         >
@@ -119,7 +132,7 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
         <div ref={contentRef}>
           <HeroSection project={project} />
 
-          <div className="shell grid gap-10 py-10 sm:py-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16 lg:py-20">
+          <div ref={bodyRef} className="shell case-body">
             <ProjectDetails project={project} />
             <TechnicalSidebar project={project} />
           </div>

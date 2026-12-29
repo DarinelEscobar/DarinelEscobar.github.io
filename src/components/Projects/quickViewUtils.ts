@@ -1,5 +1,6 @@
 import type { ProjectData, ProjectSource } from "@/content/portfolio/types";
 
+export type CatalogView = "list" | "grid";
 export type ProjectsLayoutMode = "section" | "page";
 export type ProjectsSourceFilterMode = "all" | ProjectSource;
 
@@ -46,7 +47,7 @@ export function groupProjectsByYear(projects: ProjectData[]) {
   return Array.from(groupedProjects.entries()).sort(([yearA], [yearB]) => yearB.localeCompare(yearA));
 }
 
-export function selectFeaturedProjects(projects: ProjectData[], names: string[]): ProjectData[] {
-  const byName = new Map(projects.map(project => [project.name, project]));
-  return names.flatMap(name => byName.get(name) ?? []);
+export function selectFeaturedProjects(projects: ProjectData[], ids: string[]): ProjectData[] {
+  const byId = new Map(projects.map(project => [project.id, project]));
+  return ids.flatMap(id => byId.get(id) ?? []);
 }

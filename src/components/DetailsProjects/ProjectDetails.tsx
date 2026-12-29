@@ -1,38 +1,60 @@
+import { useId, useState } from "react";
+import { ChevronDown, CircleCheck, FileText, ListChecks, Target } from "lucide-react";
 import type { ProjectData } from "@/content/portfolio/types";
 import { useUiCopy } from "@/lib/portfolioContent";
 
-function DetailList({ title, items }: { title: string; items: string[] }) {
+function DetailList({ items, results = false }: { items: string[]; results?: boolean }) {
+  const { projects } = useUiCopy();
+  const [expanded, setExpanded] = useState(false);
+  const listId = useId();
+  const limit = results ? 2 : 3;
   if (!items.length) return null;
+  const title = results ? projects.notableAchievementsLabel : projects.keyResponsibilitiesLabel;
+  const Icon = results ? Target : ListChecks;
+  const toggle = expanded ? projects.showLessLabel : projects.showMoreLabel;
 
   return (
     <section>
-      <h2 className="mb-4 font-cor text-3xl font-semibold leading-tight sm:text-4xl">
-        {title}
-      </h2>
-      <ul className="list-disc space-y-3 pl-5 marker:text-[var(--accent-mark)]">
-        {items.map((item, index) => (
-          <li key={index} className="pl-2">{item}</li>
+      <h2 className="case-heading"><Icon aria-hidden="true" />{title}</h2>
+      <ul id={listId} className="case-list">
+        {items.slice(0, expanded ? items.length : limit).map((item, index) => (
+          <li key={index}>
+            {results
+              ? <CircleCheck aria-hidden="true" size={19} />
+              : <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>}
+            {item}
+          </li>
         ))}
       </ul>
+      {items.length > limit && (
+        <button
+          className="case-more"
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          aria-label={toggle + " · " + title}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {toggle}{!expanded && " (" + (items.length - limit) + ")"}
+          <ChevronDown size={17} aria-hidden="true" />
+        </button>
+      )}
     </section>
   );
 }
 
-function ProjectDetails({ project }: { project: ProjectData }) {
+export default function ProjectDetails({ project }: { project: ProjectData }) {
   const { projects } = useUiCopy();
-
   return (
-    <div className="min-w-0 max-w-prose space-y-10 text-base leading-7 sm:text-lg sm:leading-8">
-      {project.Project_Overview && (
+    <div className="case-story">
+      {project.Project_Overview && project.Project_Overview !== project.description && (
         <section>
-          <h2 className="section-title">{projects.projectOverviewLabel}</h2>
-          <p className="mt-5">{project.Project_Overview}</p>
+          <h2 className="case-heading"><FileText aria-hidden="true" />{projects.projectOverviewLabel}</h2>
+          <p>{project.Project_Overview}</p>
         </section>
       )}
-      <DetailList title={projects.keyResponsibilitiesLabel} items={project.responsibilities} />
-      <DetailList title={projects.notableAchievementsLabel} items={project.achievements} />
+      <DetailList items={project.responsibilities} />
+      <DetailList items={project.achievements} results />
     </div>
   );
 }
-
-export default ProjectDetails;

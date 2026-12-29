@@ -356,7 +356,7 @@
   height: 100%;
   min-height: 0;
   object-fit: cover;
-  transition: transform .45s cubic-bezier(.18,.7,.25,1);
+  transition: transform .22s cubic-bezier(.18,.7,.25,1);
 }
 
 .project-card h3 button {
@@ -365,7 +365,7 @@
   justify-content: space-between;
   gap: .5rem;
   width: 100%;
-  padding-block: 1rem .35rem;
+  padding-block: .6rem .35rem;
   text-align: left;
   font-size: clamp(1.2rem, 1.55vw, 1.5rem);
   line-height: 1.22;
@@ -415,24 +415,44 @@
 }
 
 .project-meta {
-  margin-top: 1.2rem;
+  margin-top: 1rem;
   justify-content: space-between;
+  flex-wrap: wrap;
 }
 
-.project-meta strong {
+.project-type {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
   color: var(--accent-ink);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border-radius: .38rem;
+  font-size: .825rem;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: .25rem .55rem;
+  width: fit-content;
 }
 
-.catalog .project-card {
+.project-type.personal {
+  color: #14645a;
+}
+
+.dark .project-type.personal {
+  color: #8bd9cd;
+}
+
+.project-dates {
+  font-variant-numeric: tabular-nums;
+  font-size: .85rem;
+}
+
+.project-grid .project-card {
   display: flex;
   flex-direction: column;
 }
 
-.catalog .project-card h3 button {
-  padding-top: .6rem;
-}
-
-.catalog .project-tech {
+.project-grid .project-tech {
   margin-top: auto;
 }
 
@@ -456,7 +476,32 @@
   font-size: clamp(3.6rem, 7vw, 6.5rem);
 }
 
+.view-picker {
+  display: flex;
+  border-left: 1px solid var(--rule);
+  padding-left: 1rem;
+}
+
+.view-picker button {
+  display: grid;
+  place-items: center;
+  color: var(--muted-ink);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+
+.view-picker button:hover {
+  color: var(--accent-ink);
+}
+
+.view-picker [aria-pressed=true] {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--ink);
+}
+
 .project-filter {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   gap: .4rem;
@@ -488,13 +533,86 @@
 }
 
 .project-year {
-  border-top: 1px solid var(--rule);
-  margin-top: 3rem;
-  padding-top: 1.25rem;
+  margin-top: 2.5rem;
 }
 
 .project-year h2 {
-  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-year h2::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--rule);
+}
+
+.project-list .project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) 8.2rem minmax(0, 1fr) 10rem 1.5rem;
+  grid-template-areas: "title type tech dates arrow";
+  align-items: center;
+  gap: .4rem 1.5rem;
+  min-height: 4.8rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-list .project-meta {
+  display: contents;
+}
+
+.project-list .project-type { grid-area: type; }
+.project-list .project-dates { grid-area: dates; text-align: right; }
+.project-list .project-tech { grid-area: tech; overflow-wrap: anywhere; }
+.project-list h3 { grid-area: title; }
+
+.project-list h3 button {
+  padding: 0;
+  font-size: clamp(1.05rem, 1.35vw, 1.32rem);
+  line-height: 1.3;
+  transition: color .18s;
+}
+
+.project-list h3 button svg {
+  position: absolute;
+  top: calc(50% - 10px);
+  right: .2rem;
+}
+
+.project-list .project-card:is(:hover, :focus-within) button {
+  color: var(--accent-ink);
+}
+
+@media (max-width: 1100px) {
+  .project-list .project-card {
+    grid-template-columns: minmax(0, 1fr) 8rem 10rem 1.5rem;
+    grid-template-areas: "title type dates arrow" "tech type dates arrow";
+    column-gap: 1rem;
+  }
+}
+
+@media (max-width: 840px) {
+  .catalog .projects-heading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 1rem;
+  }
+
+  .view-picker {
+    grid-column: 2;
+    grid-row: 1;
+    border: 0;
+    padding: 0;
+  }
+
+  .project-filter {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
 }
 
 /* Profile and contact */
@@ -511,6 +629,17 @@
   margin-top: 1.25rem;
   font-size: 1.15rem;
   line-height: 1.6;
+}
+
+.about-copy h2 {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+
+.about-copy h2 svg,
+.skill-list details[open] summary > span {
+  color: var(--accent-ink);
 }
 
 .skill-list details + details {
@@ -532,29 +661,50 @@
   display: none;
 }
 
-.skill-list summary svg:last-child {
+.skill-list summary > svg:last-child {
   margin-left: auto;
 }
 
-.skill-list details[open] summary svg:last-child {
+.skill-list summary > svg {
+  flex-shrink: 0;
+  transition: transform .2s;
+}
+
+.skill-list details[open] summary > svg {
   transform: rotate(45deg);
 }
 
 .skill-list ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .9rem 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: .9rem 1rem;
   color: var(--muted-ink);
   padding: .25rem 0 1.6rem;
 }
 
+.skill-list .certifications {
+  grid-template-columns: 1fr;
+}
+
 .skill-list li,
 .skill-list li a,
-.social-links a,
 .site-footer button {
   display: flex;
   align-items: center;
   gap: .6rem;
+}
+
+.skill-list li {
+  overflow-wrap: anywhere;
+  font-size: .95rem;
+}
+
+.skill-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
 }
 
 .skill-list li svg {
@@ -564,11 +714,10 @@
 }
 
 .contact {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2.3fr);
   align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 1.75rem;
+  gap: 9%;
   padding-block: clamp(4rem, 8vw, 9rem);
 }
 
@@ -577,33 +726,42 @@
 }
 
 .contact :is(h1, h2) {
-  font-size: clamp(4.25rem, 10vw, 9rem);
+  font-size: clamp(4rem, 8vw, 7.25rem);
 }
 
-.contact-email {
-  display: flex;
+.contact-list {
+  border-top: 1px solid var(--rule);
+}
+
+.contact-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: .4em;
-  font-size: clamp(1rem, 3.7vw, 2.1rem);
-  letter-spacing: -.025em;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: .25em;
+  gap: 1.15rem;
+  padding: 1.25rem .15rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(1rem, 1.65vw, 1.45rem);
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+  transition: color .18s;
 }
 
-.contact-email svg {
-  width: 1em;
-  height: 1em;
+.contact-list a span {
+  justify-self: start;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+  transition: background-size .2s;
 }
 
-.social-links {
-  display: flex;
-  gap: 1rem 2.5rem;
-  flex-wrap: wrap;
-  justify-content: center;
+.contact-list a:is(:hover, :focus-visible) span {
+  background-size: 100% 1px;
 }
 
-.social-links a {
-  min-height: 44px;
+.contact-list a svg {
+  transition: transform .2s;
+}
+
+.contact-list a:is(:hover, :focus-visible) svg:first-child {
+  transform: translateX(3px);
 }
 
 .skill-list :is(summary, a):hover,
@@ -822,9 +980,27 @@
   }
 
   .catalog .projects-heading {
-    flex-direction: column;
-    align-items: start;
-    gap: 1.25rem;
+    align-items: center;
+    row-gap: 1.1rem;
+  }
+
+  .project-list .project-card {
+    grid-template-areas: "type dates" "title title" "tech tech";
+    grid-template-columns: auto 1fr;
+    gap: .45rem .3rem;
+    padding-block: 1.2rem;
+  }
+
+  .project-list h3 {
+    padding-right: 2.1rem;
+  }
+
+  .project-list h3 button svg {
+    top: 3.45rem;
+  }
+
+  .project-list .project-dates {
+    font-size: .8rem;
   }
 
   .project-filter {
@@ -852,13 +1028,15 @@
     font-size: 1.05rem;
   }
 
-  .social-links {
-    gap: 0 1rem;
-    font-size: .9rem;
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 2rem;
+    padding-block: 3rem;
   }
 
-  .social-links a {
-    gap: .32rem;
+  .contact-list a {
+    gap: .75rem;
   }
 
   .site-footer {
@@ -873,13 +1051,90 @@
     gap: .4rem;
   }
 
+  .catalog h1 {
+    font-size: min(15.5vw, 3.6rem);
+  }
+
   .profile h1 {
     font-size: 13.8vw;
   }
 
-  .profile-actions,
-  .social-links {
+  .profile-actions {
     flex-wrap: wrap;
     gap: .45rem;
+  }
+}
+
+/* Feedback stays brief and follows the device's motion preference. */
+@keyframes rise-in {
+  from { opacity: .2; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro > *,
+  .portrait,
+  .reveal-once,
+  .catalog .projects-heading,
+  .contact-page {
+    animation: rise-in .36s ease-out backwards;
+  }
+
+  .intro h1, .portrait { animation-delay: 45ms; }
+  .profile-summary { animation-delay: 80ms; }
+  .profile-actions { animation-delay: 115ms; }
+
+  .skill-list details[open] ul,
+  .period-timeline,
+  .project-grid,
+  .project-list {
+    animation: rise-in .2s ease-out;
+  }
+
+  .action-link svg,
+  .view-all svg,
+  .site-footer button svg {
+    transition: transform .18s;
+  }
+
+  .action-link:is(:hover, :focus-visible) svg,
+  .view-all:is(:hover, :focus-visible) svg,
+  .contact-list a:is(:hover, :focus-visible) svg:last-child {
+    transform: translate(3px, -3px);
+  }
+
+  button.action-link:is(:hover, :focus-visible) svg {
+    transform: translateY(3px);
+  }
+
+  .site-footer button:is(:hover, :focus-visible) svg {
+    transform: translateY(-3px);
+  }
+
+  .skill-list summary,
+  .view-picker button,
+  .project-filter button {
+    transition: color .18s, background-color .18s, border-color .18s;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .skill-list details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      height: 0;
+      transition: height .2s ease-out, content-visibility .2s allow-discrete;
+    }
+
+    .skill-list details[open]::details-content {
+      height: auto;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:is(:hover, :focus-within) .project-cover img,
+  .project-card:is(:hover, :focus-within) h3 svg,
+  .contact-list a:is(:hover, :focus-visible) svg:first-child {
+    transform: none;
   }
 }

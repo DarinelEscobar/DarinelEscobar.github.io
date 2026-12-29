@@ -75,6 +75,7 @@ export interface ProjectQuickView {
 export type ProjectSource = "experience" | "personal";
 
 export interface ProjectData {
+  id: string;
   source: ProjectSource;
   name: string;
   Project_Overview: string;
@@ -103,7 +104,6 @@ export interface UiCopy {
   locale: {
     time: string;
     date: string;
-    duration: string;
   };
   header: {
     navigationLabel: string;
@@ -152,7 +152,14 @@ export interface UiCopy {
     notableAchievementsLabel: string;
     technicalDetailsLabel: string;
     clientLabel: string;
-    durationLabel: string;
+    returnToProjectLabel: string;
+    periodLabel: string;
+    exactDatesLabel: string;
+    showMoreLabel: string;
+    showLessLabel: string;
+    viewLabel: string;
+    listViewLabel: string;
+    gridViewLabel: string;
     teamLabel: string;
     roleLabel: string;
     technologyStackLabel: string;
@@ -161,11 +168,6 @@ export interface UiCopy {
     nextImageLabel: string;
     teamMemberSingular: string;
     teamMemberPlural: string;
-    monthSingular: string;
-    monthPlural: string;
-    weekSingular: string;
-    weekPlural: string;
-    andLabel: string;
   };
 }
 

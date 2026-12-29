@@ -1,0 +1,221 @@
+@media (prefers-reduced-motion: no-preference) {
+  .project-sheet[open] {
+    animation: rise-in .2s ease-out;
+  }
+}
+
+.case-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.1rem;
+}
+
+.case-kicker > span + span {
+  font-size: .72rem;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted-ink);
+}
+
+.case-body {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 4rem) 5rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.case-story {
+  max-width: 65ch;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+}
+
+.case-story section + section {
+  margin-top: 2.25rem;
+}
+
+.case-heading {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font: 600 clamp(1.85rem, 2.6vw, 2.6rem)/1.1 "Cormorant", Georgia, serif;
+  letter-spacing: -.025em;
+  margin-bottom: 1rem;
+}
+
+.case-body svg {
+  flex: none;
+  color: var(--accent-ink);
+  stroke-width: 1.75;
+}
+
+.case-list li {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  align-items: start;
+  gap: .8rem;
+  padding-block: .85rem;
+  border-top: 1px solid var(--rule);
+}
+
+.case-list li > :first-child {
+  margin-top: .28em;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.case-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .925rem;
+  font-weight: 700;
+  gap: .35rem;
+  color: var(--accent-ink);
+}
+
+.case-more:hover {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.case-more svg, .project-period summary svg:last-of-type {
+  transition: transform .18s;
+}
+
+.case-more[aria-expanded=true] svg,
+.project-period[open] summary svg:last-of-type {
+  transform: rotate(180deg);
+}
+
+.case-facts {
+  min-width: 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.case-facts .case-heading {
+  font-size: 1.9rem;
+  margin-bottom: 1.35rem;
+}
+
+.case-facts dl {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.case-facts dt:not(.sr-only),
+.project-period summary {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--muted-ink);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.case-facts > dl dd {
+  margin: .2rem 0 0 1.85rem;
+}
+
+.project-period {
+  margin-top: 1.3rem;
+  border-block: 1px solid var(--rule);
+}
+
+.project-period summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  row-gap: .2rem;
+  padding-block: 1.15rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.project-period summary::-webkit-details-marker {
+  display: none;
+}
+
+.period-value {
+  grid-column: 2 / -1;
+  color: var(--ink);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.project-period summary:hover .period-value {
+  color: var(--accent-ink);
+}
+
+.period-timeline {
+  margin: 0 0 1.1rem .6rem;
+  font-size: .95rem;
+}
+
+.period-timeline time {
+  position: relative;
+  display: block;
+  padding-left: 1.25rem;
+}
+
+.period-timeline time + time {
+  margin-top: .45rem;
+}
+
+.period-timeline time:not(:last-of-type)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: calc(100% + .45rem);
+  left: 0;
+  border-left: 1px solid var(--rule);
+}
+
+.period-timeline time::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: .5px;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  background-color: var(--accent-mark);
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+}
+
+.case-stack {
+  margin-top: 1.6rem;
+}
+
+.case-stack dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .4rem;
+}
+
+.case-stack dd span {
+  padding: .15rem .65rem;
+  border-radius: .35rem;
+  font-size: .9rem;
+  background-color: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+@media (min-width: 900px) {
+  .case-body {
+    grid-template-columns: minmax(0, 1.8fr) minmax(310px, 1fr);
+  }
+
+  .case-facts {
+    border-top: 0;
+    padding-top: 0;
+    border-left: 1px solid var(--rule);
+    padding-left: clamp(1.8rem, 3vw, 3rem);
+  }
+}

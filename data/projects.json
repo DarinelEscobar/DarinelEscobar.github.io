@@ -2,9 +2,10 @@
   "projects": {
     "personal_projects": [
       {
+        "id": "portfolio",
         "name": "Personal Portfolio Website",
-        "Project_Overview": "Un portafolio personal enfocado en mostrar proyectos y habilidades técnicas de manera interactiva y responsiva.",
-        "description": "Desarrollo de un portafolio moderno utilizando React y Tailwind CSS, con animaciones en Framer Motion. Permite a los visitantes explorar proyectos, revisar detalles técnicos y contactar a través de formularios integrados.",
+        "Project_Overview": "Organicé los proyectos en un catálogo con fichas individuales. Cada ficha permite consultar mi trabajo, revisar los detalles técnicos y explorar imágenes del proyecto desde el celular o la computadora.",
+        "description": "Diseñé y desarrollé mi portafolio en React para mostrar cómo participé en cada proyecto y qué tecnologías utilicé.",
         "role": "Sole Developer",
         "technologies": {
           "Frontend": ["React", "Tailwind CSS", "Framer Motion", "HTML", "CSS"],
@@ -14,102 +15,96 @@
         "start_date": "2024-01-01",
         "end_date": "2024-02-20",
         "responsibilities": [
-          "Diseñar la arquitectura de componentes y el flujo de navegación.",
-          "Implementar un diseño responsivo para distintos tamaños de pantalla.",
-          "Integrar animaciones suaves con Framer Motion para destacar secciones clave."
+          "Diseñé los componentes y la navegación del sitio.",
+          "Adapté el diseño a distintos tamaños de pantalla con Tailwind CSS.",
+          "Integré animaciones con Framer Motion para destacar las secciones principales."
         ],
         "achievements": [
-          "Presentación centralizada de proyectos personales y experiencia profesional.",
-          "La estructura modular permitió realizar futuras actualizaciones de contenido sin complicaciones.",
-          "Diseño completamente responsivo con excelente rendimiento en dispositivos móviles."
+          "Separé el contenido de los componentes para poder actualizar las fichas sin rehacer el diseño."
         ],
-        "client": "Personal",
+        "client": "Personal project",
         "team_size": 1,
         "url": "https://darinelescobar.github.io/",
         "repository": "https://github.com/DarinelEscobar/DarinelEscobar.github.io.git",
         "quick_view": {
-          "summary": "Portafolio responsivo para presentar proyectos, stack tecnico y contacto con una lectura rapida para reclutadores.",
-          "impact_label": "Marca personal",
+          "summary": "Este sitio reúne mis proyectos personales, mi experiencia profesional y mis datos de contacto.",
+          "impact_label": "Desarrollo web",
           "stack_highlights": ["React", "Tailwind CSS", "Framer Motion"],
           "preview_variant": "portfolio"
         },
         "media": [
           {
             "type": "image",
-            "description": "Sección principal del portafolio con un diseño moderno.",
+            "description": "Página de inicio de una versión anterior del portafolio con mi nombre y profesión.",
             "url": "assets/images/Portafolio/Portafolio.webp"
           }
         ]
       },
       {
+        "id": "chatgpt-smartnavbar",
         "name": "ChatGPT-SmartNavbar",
-        "Project_Overview": "Extensión de Chrome diseñada para acelerar el flujo de trabajo en ChatGPT, ofreciendo atajos y una administración inteligente de prompts.",
-        "description": "La extensión añade un menú de navegación intuitivo y dinámico en la interfaz de ChatGPT, permitiendo la búsqueda y organización de prompts, así como la creación de categorías personalizadas para facilitar la gestión de plantillas y mensajes frecuentes.",
+        "Project_Overview": "Las personas pueden crear sus propias categorías y buscar mensajes por fragmentos de texto. La extensión muestra sugerencias al escribir y conserva las preferencias entre sesiones.",
+        "description": "Desarrollé una barra de navegación para acceder a plantillas y mensajes frecuentes desde la interfaz de ChatGPT.",
         "role": "Frontend Developer",
         "technologies": {
-          "Browser Extension": ["JavaScript", "Chrome APIs"],
+          "Browser extension": ["JavaScript", "Chrome APIs"],
           "Styling": ["Tailwind CSS", "Bootstrap (opcional)"],
           "Tools": ["npm", "Webpack", "Postman"]
         },
         "start_date": "2024-03-01",
         "end_date": "2024-04-15",
         "responsibilities": [
-          "Desarrollar la interfaz principal de la extensión con JavaScript y Tailwind CSS.",
-          "Configurar scripts de build y empaquetado para la extensión en Chrome.",
-          "Implementar funcionalidades de autocompletado y organización de prompts en múltiples categorías.",
-          "Optimizar el rendimiento mediante la observación del DOM y la actualización dinámica del contenido."
+          "Construí la interfaz con JavaScript y Tailwind CSS.",
+          "Configuré los scripts de compilación y empaquetado para Chrome.",
+          "Implementé el autocompletado y la organización de mensajes por categorías.",
+          "Usé la observación del DOM para actualizar el contenido cuando cambia la página."
         ],
         "achievements": [
-          "Integración de accesos para organizar y encontrar prompts desde la extensión.",
-          "Implementación de un sistema de búsqueda flexible que soporta palabras incompletas o múltiples fragmentos.",
-          "Nueva funcionalidad de autoguardado de preferencias del usuario, facilitando el uso continuo."
+          "La búsqueda admite palabras incompletas y varios fragmentos de texto.",
+          "Las preferencias se guardan automáticamente."
         ],
-        "client": "Proyecto Personal",
+        "client": "Personal project",
         "team_size": 1,
         "url": "N/A",
         "repository": "https://github.com/DarinelEscobar/ChatGPT-SmartNavbar.git",
         "quick_view": {
-          "summary": "Extension de Chrome para buscar, ordenar y reutilizar prompts con un flujo mas rapido dentro de ChatGPT.",
-          "impact_label": "Flujo con prompts",
+          "summary": "Una extensión de Chrome para buscar, organizar y reutilizar instrucciones frecuentes en ChatGPT.",
+          "impact_label": "Extensión de Chrome",
           "stack_highlights": ["JavaScript", "Chrome APIs", "Tailwind CSS"],
           "preview_variant": "extension"
         },
         "media": [
           {
             "type": "image",
-            "description": "Vista principal de la extensión mostrando la barra de navegación inteligente.",
+            "description": "Boceto de referencia de una página web. No muestra la extensión en funcionamiento.",
             "url": "assets/images/Sample.webp"
           }
         ]
       },
       {
+        "id": "nivo",
         "name": "Finance App (Nivo)",
-        "Project_Overview": "A personal Flutter app for keeping financial records on the device. It brings transactions, cash, budgets, savings goals and recurring movements together.",
-        "description": "Personal finance on device: transactions, budgets and spending reports.",
-        "role": "Personal project developer",
+        "Project_Overview": "Nivo brings cash, income and expenses into a personal ledger. Users can review recurring transactions alongside budgets and savings goals.",
+        "description": "I built a Flutter app that stores financial transactions on the device using Drift and SQLite.",
+        "role": "Mobile developer",
         "technologies": {
-          "Stack": [
-            "Flutter",
-            "Dart",
-            "Drift",
-            "SQLite",
-            "Material"
-          ]
+          "Mobile": ["Flutter", "Dart", "Material"],
+          "Database": ["Drift", "SQLite"]
         },
         "start_date": "2026-04-22",
         "end_date": "2026-10-11",
         "responsibilities": [
-          "Developed the Flutter application and local Drift/SQLite persistence.",
-          "Implemented transaction entry, filters, cash tracking and period-based reports.",
-          "Built budgeting, savings-goal and recurring-transaction tools and refined the mobile interface."
+          "I implemented local storage for financial records.",
+          "I added transaction entry and filters, cash tracking and reports by date range.",
+          "I built the screens for budgets, savings goals and recurring transactions."
         ],
         "achievements": [
-          "Produced Android builds and documented transaction and category-report views."
+          "I produced Android builds and documented the transaction and category report views."
         ],
-        "client": "Personal",
+        "client": "Personal project",
         "quick_view": {
-          "summary": "Personal finance on device: transactions, budgets and spending reports.",
-          "impact_label": "Personal finance",
+          "summary": "Nivo lets users log expenses, plan budgets and review spending by category on their phones.",
+          "impact_label": "Budgets and spending",
           "stack_highlights": [
             "Flutter",
             "Dart",
@@ -120,59 +115,55 @@
           {
             "type": "image",
             "url": "assets/images/Finance-App/cover.webp",
-            "description": "Nivo: conceptual portfolio cover, not a product screenshot."
+            "description": "Concept art for the Nivo portfolio cover. This is not a product screenshot."
           },
           {
             "type": "image",
             "url": "assets/images/Finance-App/home.webp",
-            "description": "Home: a snapshot of personal finances with sample data, Android demo."
+            "description": "Financial overview with sample data in the Android demo."
           },
           {
             "type": "image",
             "url": "assets/images/Finance-App/transactions.webp",
-            "description": "Transactions: review sample income and expenses, Android demo."
+            "description": "Sample income and expenses in the Android demo."
           },
           {
             "type": "image",
             "url": "assets/images/Finance-App/reports-category.webp",
-            "description": "Category reports: explore sample spending, Android demo."
+            "description": "Sample expenses grouped by category in the Android demo."
           },
           {
             "type": "image",
             "url": "assets/images/Finance-App/settings-planning.webp",
-            "description": "Settings with access to budgeting, savings goals and recurring transactions, Android demo."
+            "description": "Budget, savings goal and recurring transaction settings in the Android demo."
           }
         ],
         "repository": "https://github.com/DarinelEscobar/Finance-app",
         "date_source": "git"
       },
       {
+        "id": "fitlog",
         "name": "FitLog",
-        "Project_Overview": "A personal workout app built around routines and on-device training records. It supports active-session logging, exercise history and local backups.",
-        "description": "Personal workout tracking: routines, active sessions and progress.",
-        "role": "Personal project developer",
+        "Project_Overview": "During a workout, users can log weight, reps, reps in reserve (RIR) and rest intervals. The weekly history and performance charts show how each exercise changes over time.",
+        "description": "I built a Flutter workout app that stores sessions on the phone and supports backup exports and imports.",
+        "role": "Mobile developer",
         "technologies": {
-          "Stack": [
-            "Flutter",
-            "Dart",
-            "Riverpod",
-            "SQLite",
-            "Material"
-          ]
+          "Mobile": ["Flutter", "Dart", "Riverpod", "Material"],
+          "Database": ["SQLite"]
         },
         "start_date": "2025-04-21",
         "end_date": "2026-10-25",
         "responsibilities": [
-          "Built routine management, active sessions and set logging with weights, repetitions, RIR and rest timing.",
-          "Implemented workout history, exercise progress and performance views.",
-          "Developed local persistence, ZIP/XLSX backup flows and session-summary interfaces."
+          "I built routine management, active workout tracking and set logging.",
+          "I created the workout history, progress charts and session summaries.",
+          "I added local storage and backups in ZIP and XLSX formats."
         ],
         "achievements": [
-          "Produced Android builds with local training records and backup flows."
+          "I produced Android builds with workout logging and local backups."
         ],
-        "client": "Personal",
+        "client": "Personal project",
         "quick_view": {
-          "summary": "Personal workout tracking: routines, active sessions and progress.",
+          "summary": "FitLog lets users plan routines, log sets during a workout and track progress by exercise.",
           "impact_label": "Workout tracking",
           "stack_highlights": [
             "Flutter",
@@ -184,32 +175,32 @@
           {
             "type": "image",
             "url": "assets/images/FitLog/cover.webp",
-            "description": "FitLog: conceptual portfolio cover, not a product screenshot."
+            "description": "Concept art for the FitLog portfolio cover. This is not a product screenshot."
           },
           {
             "type": "image",
             "url": "assets/images/FitLog/routines-library.webp",
-            "description": "Routine library with fictional workouts, Android demo."
+            "description": "Routine library with fictional workouts in the Android demo."
           },
           {
             "type": "image",
             "url": "assets/images/FitLog/active-workout-session.webp",
-            "description": "Active workout with fictional set data, Android demo."
+            "description": "Active workout with sample sets in the Android demo."
           },
           {
             "type": "image",
             "url": "assets/images/FitLog/performance-dashboard.webp",
-            "description": "Performance dashboard with fictional progress data, Android demo."
+            "description": "Performance dashboard with fictional progress data in the Android demo."
           },
           {
             "type": "image",
             "url": "assets/images/FitLog/history-overview.webp",
-            "description": "Workout history grouped by week with fictional session data, Android demo."
+            "description": "Weekly history with fictional sessions in the Android demo."
           },
           {
             "type": "image",
             "url": "assets/images/FitLog/data-management.webp",
-            "description": "Local backup export and import options, Android demo."
+            "description": "Local backup export and import options in the Android demo."
           }
         ],
         "repository": "https://github.com/DarinelEscobar/fit_log",

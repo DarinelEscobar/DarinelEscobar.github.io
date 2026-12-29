@@ -3,7 +3,7 @@
     "personal_info": {
       "full_name": "Christian Darinel Escobar Guillen",
       "short_name": "Darinel Escobar",
-      "rol": "Software Engineering",
+      "rol": "Software Engineer",
       "location": "Mexico",
       "email": "darinel.escobar@outlook.com",
       "phone": "+52 961 302 1060",
@@ -12,8 +12,8 @@
       "portfolio": "https://darinelescobar.github.io/"
     },
     "professional_summary": {
-      "summary": "I'm Darinel a versatile software engineer who enjoys full-stack development and problem-solving.",
-      "note":"  Always eager to learn and grow, I thrive on tackling new challenges and expanding my skill set."
+      "summary": "I work on both new apps and software people already rely on. At UNICACH, I migrated three systems and checked that the records and reports still matched.",
+      "note": "For FREX Club, I built the dashboard businesses use to run loyalty programs and the mobile wallet their customers use to check rewards."
     },
   "Skills_Technologies": {
   "technical_skills": {
@@ -76,7 +76,7 @@
       { "name": "Flowbite", "icon": "SiTailwindcss", "library": "si", "color": "#38BDF8" },
       { "name": "RxJS", "icon": "FaProjectDiagram", "library": "fa", "color": "#B7178C" },
       { "name": "Framer Motion", "icon": "SiFramer", "library": "si", "color": "#0055FF" },
-      { "name": "ShadCN/UI", "icon": "SiShadcnui", "library": "si", "color": "#111827" },
+      { "name": "shadcn/ui", "icon": "SiShadcnui", "library": "si", "color": "#111827" },
       { "name": "Bootstrap", "icon": "FaBootstrap", "library": "fa", "color": "#7952B3" },
       { "name": "Figma", "icon": "FaFigma", "library": "fa", "color": "#F24E1E" }
     ]
@@ -102,8 +102,8 @@
   "soft_skills": {
     "section_icon": { "name": "HeartHandshake", "library": "lucide-react", "color": "#FACC15" },
     "skills": [
-      { "name": "Problem Solving", "icon": "FaLightbulb", "library": "fa", "color": "#FCD34D" },
-      { "name": "Time Management", "icon": "FaClock", "library": "fa", "color": "#4B5563" },
+      { "name": "Problem-solving", "icon": "FaLightbulb", "library": "fa", "color": "#FCD34D" },
+      { "name": "Time management", "icon": "FaClock", "library": "fa", "color": "#4B5563" },
       { "name": "Adaptability", "icon": "FaCodeBranch", "library": "fa", "color": "#10B981" },
       { "name": "Teamwork", "icon": "FaUsers", "library": "fa", "color": "#2563EB" }
     ]
@@ -111,9 +111,9 @@
   "languages": {
     "section_icon": { "name": "Speech", "library": "lucide-react", "color": "#2563EB" },
     "languages_list": [
-      { "name": "English B2", "icon": "GiEagleEmblem", "library": "gi", "color": "#1E3A8A" },
-      { "name": "Spanish Native", "icon": "GiCactus", "library": "gi", "color": "#E11D48" },
-      { "name": "Japanese N4", "icon": "GiFuji", "library": "gi", "color": "#9CA3AF" }
+      { "name": "English (B2)", "icon": "GiEagleEmblem", "library": "gi", "color": "#1E3A8A" },
+      { "name": "Spanish (native)", "icon": "GiCactus", "library": "gi", "color": "#E11D48" },
+      { "name": "Japanese (N4)", "icon": "GiFuji", "library": "gi", "color": "#9CA3AF" }
     ]
   }
 },
@@ -121,7 +121,7 @@
     "education": [
       {
         "degree": "Bachelor of Software Engineering",
-        "institution": "Universidad Politecnica de Chiapas",
+        "institution": "Universidad Politécnica de Chiapas",
         "graduation_date": "2025-04",
         "relevant_coursework": ["Software Architecture", "Cloud Computing", "Database Systems", "Data Structures and Algorithms", "Web Development", "Software Engineering Principles"]
       }

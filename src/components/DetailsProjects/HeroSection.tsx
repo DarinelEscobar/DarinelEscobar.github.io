@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectData } from "@/content/portfolio/types";
 import { useUiCopy } from "@/lib/portfolioContent";
+import ProjectType from "../Projects/ProjectType";
 import MediaGallery from "./MediaGallery";
 
 function HeroSection({ project }: { project: ProjectData }) {
@@ -9,11 +10,10 @@ function HeroSection({ project }: { project: ProjectData }) {
   return (
     <section className="shell grid items-center gap-8 border-b border-[var(--rule)] pb-10 pt-20 sm:pb-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:py-16">
       <div className="min-w-0">
-        {project.quick_view?.impact_label && (
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.15em] text-[var(--accent-ink)]">
-            {project.quick_view.impact_label}
-          </p>
-        )}
+        <div className="case-kicker">
+          <ProjectType source={project.source} />
+          {project.quick_view?.impact_label && <span>{project.quick_view.impact_label}</span>}
+        </div>
         <h1 className="text-balance font-cor text-[clamp(2.5rem,5vw,4.75rem)] font-semibold leading-none tracking-tight [overflow-wrap:anywhere]">
           {project.name}
         </h1>
@@ -40,7 +40,7 @@ function HeroSection({ project }: { project: ProjectData }) {
       </div>
 
       {project.media.length ? (
-        <MediaGallery key={project.name} media={project.media} />
+        <MediaGallery key={project.id} media={project.media} />
       ) : (
         <p className="text-center text-[var(--muted-ink)]">{projects.noImageAvailableLabel}</p>
       )}

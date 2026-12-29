@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight, Expand, Minimize, Play, ZoomIn, ZoomOut } from "lucide-react";
 import { useSwipeable } from "react-swipeable";
 import { usePortfolioContent } from "@/lib/portfolioContent";
 import type { ProjectMedia } from "@/content/portfolio/types";
 import { getAssetImage } from "./utils";
+import "./media-gallery.css";
 
 const control = "grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]";
 
@@ -12,6 +13,10 @@ function MediaGallery({ media }: { media: ProjectMedia[] }) {
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const gallery = useRef<HTMLElement>(null);
+  const displayed = useRef(0);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const viewer = useRef<HTMLDialogElement>(null);
   const strip = useRef<HTMLDivElement>(null);
@@ -20,6 +25,39 @@ function MediaGallery({ media }: { media: ProjectMedia[] }) {
   const multiple = media.length > 1;
   const isVideo = current.type === "video";
   const spanish = language === "es";
+  const ratio = ratios[current.url];
+  const scale = zoomed ? 200 : 100;
+  const portrait = !isVideo && ratio < 1;
+
+  // Thumbnails usually decode first, so the right layout is ready before selection.
+  function measure(url: string, image: HTMLImageElement) {
+    if (ratios[url] || !image.naturalHeight) return;
+    setRatios(values => ({ ...values, [url]: image.naturalWidth / image.naturalHeight }));
+  }
+
+  function startPress(event: PointerEvent<HTMLButtonElement>) {
+    pointerStart.current = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+  }
+
+  function toggleViewer(event: MouseEvent<HTMLButtonElement>) {
+    const start = pointerStart.current;
+    pointerStart.current = null;
+    // Native keyboard activation has no pointer coordinates. Don't toggle after a swipe or pan.
+    if (event.detail && (!start || Math.hypot(start.x - event.clientX, start.y - event.clientY) > 8)) return;
+    if (expanded) {
+      viewer.current?.close();
+    } else {
+      setExpanded(true);
+      viewer.current?.showModal();
+      closeRef.current?.focus();
+    }
+  }
+
+  const press = {
+    onPointerDown: startPress,
+    onPointerCancel: () => { pointerStart.current = null; },
+    onClick: toggleViewer,
+  };
 
   function move(delta: number) {
     setZoomed(false);
@@ -35,22 +73,34 @@ function MediaGallery({ media }: { media: ProjectMedia[] }) {
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (!multiple || event.target instanceof HTMLVideoElement || event.altKey || event.metaKey) return;
-    if (zoomed && event.target instanceof HTMLDivElement) return;
+    if (zoomed) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     move(event.key === "ArrowRight" ? 1 : -1);
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (expanded || (!ratio && !isVideo)) return;
+    // Keep the image and controls in reach when a tall screenshot replaces a wide one.
+    const panel = gallery.current;
+    if (panel && displayed.current !== index) {
+      displayed.current = index;
+      const { top, bottom } = panel.getBoundingClientRect();
+      if (top < 56 || bottom > window.innerHeight - 12) panel.scrollIntoView({ block: "center" });
+    }
     const row = strip.current;
     const thumb = row?.children[index];
     if (!row || !(thumb instanceof HTMLElement)) return;
     if (row.contains(document.activeElement)) thumb.focus({ preventScroll: true });
+    const top = thumb.offsetTop;
+    const bottom = top + thumb.offsetHeight;
+    if (top < row.scrollTop) row.scrollTop = top;
+    if (bottom > row.scrollTop + row.clientHeight) row.scrollTop = bottom - row.clientHeight;
     const left = thumb.offsetLeft;
     const right = left + thumb.offsetWidth;
     if (left < row.scrollLeft) row.scrollLeft = left;
     if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth;
-  }, [index]);
+  }, [index, ratio, isVideo, expanded]);
 
   const content = isVideo ? (
     <video
@@ -73,9 +123,12 @@ function MediaGallery({ media }: { media: ProjectMedia[] }) {
     </video>
   ) : (
     <img
+      key={current.url}
       src={getAssetImage(current.url)}
+      draggable={false}
+      onLoad={event => measure(current.url, event.currentTarget)}
       alt={description}
-      className={zoomed ? "m-auto h-[200%] w-auto max-w-none shrink-0" : "h-full w-full object-contain"}
+      className="gallery-image"
     />
   );
 
@@ -92,34 +145,24 @@ function MediaGallery({ media }: { media: ProjectMedia[] }) {
   );
 
   return (
-    <section className="min-w-0" aria-label={projects.multimediaMaterialLabel} onKeyDown={handleKeyDown}>
-      <div {...(!expanded && swipe)} className="relative aspect-video overflow-hidden rounded-xl bg-black/5 dark:bg-white/5">
-        {!expanded && content}
-        <button
-          type="button"
-          aria-label={spanish ? "Ampliar contenido" : "Expand media"}
-          aria-haspopup="dialog"
-          onClick={() => {
-            setExpanded(true);
-            viewer.current?.showModal();
-            closeRef.current?.focus();
-          }}
-          className={isVideo ? "absolute right-2 top-2" : "group absolute inset-0 flex cursor-zoom-in justify-end p-2 focus-visible:outline-offset-[-4px]"}
-        >
-          <span className={control + " group-hover:text-[var(--accent-ink)]"}>
-            <Expand size={18} aria-hidden="true" />
-          </span>
-        </button>
-      </div>
-
-      <div aria-live="polite" aria-atomic="true" className="mt-3 flex items-baseline gap-3 text-sm leading-relaxed text-[var(--muted-ink)]">
-        {multiple && counter}
-        <p>{description}</p>
-      </div>
-      {multiple && (
-        <div className="mt-3 flex items-center justify-between gap-1 sm:gap-4">
-          {previous}
-          <div ref={strip} className="relative flex gap-1 overflow-x-auto py-1 sm:gap-2">
+    <section ref={gallery} className="media-gallery" aria-label={projects.multimediaMaterialLabel} onKeyDown={handleKeyDown}>
+      <div className={portrait ? "gallery-content portrait-media" : "gallery-content"}>
+        <div {...(!expanded && swipe)} className={portrait ? "gallery-stage" : "gallery-stage aspect-video"}>
+          {(!expanded || !isVideo) && content}
+          <button
+            type="button"
+            aria-label={spanish ? "Ampliar contenido" : "Expand media"}
+            aria-haspopup="dialog"
+            {...press}
+            className={isVideo ? "absolute right-2 top-2" : "gallery-expand group"}
+          >
+            <span className={control + " group-hover:text-[var(--accent-ink)]"}>
+              <Expand size={18} aria-hidden="true" />
+            </span>
+          </button>
+        </div>
+        {multiple && (
+          <div ref={strip} className="gallery-thumbs">
             {media.map((item, i) => {
               const preview = item.type === "video" ? item.poster : item.url;
               return (
@@ -129,9 +172,16 @@ function MediaGallery({ media }: { media: ProjectMedia[] }) {
                   aria-pressed={index === i}
                   aria-label={item.description || projects.multimediaMaterialLabel + " " + (i + 1)}
                   onClick={() => setIndex(i)}
-                  className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border-2 border-transparent bg-black/5 hover:border-[var(--muted-ink)] focus-visible:outline-offset-[-4px] aria-pressed:border-[var(--accent-mark)] sm:h-14 sm:w-20"
+                  className="gallery-thumb"
                 >
-                  {preview && <img src={getAssetImage(preview)} alt="" loading="lazy" className="h-full w-full object-cover" />}
+                  {preview && (
+                    <img
+                      src={getAssetImage(preview)}
+                      alt=""
+                      loading="lazy"
+                      onLoad={event => measure(preview, event.currentTarget)}
+                    />
+                  )}
                   {item.type === "video" && (
                     <span className="absolute inset-0 grid place-items-center bg-black/40 text-white">
                       <Play size={16} fill="currentColor" aria-hidden="true" />
@@ -141,9 +191,16 @@ function MediaGallery({ media }: { media: ProjectMedia[] }) {
               );
             })}
           </div>
-          {next}
+        )}
+      </div>
+      <div className="gallery-footer mt-3 flex items-center gap-4">
+        {multiple && previous}
+        <div aria-live="polite" aria-atomic="true" className="flex flex-1 items-baseline gap-2 text-sm leading-relaxed text-[var(--muted-ink)] sm:gap-3">
+          {multiple && counter}
+          <p>{description}</p>
         </div>
-      )}
+        {multiple && next}
+      </div>
 
       <dialog
         ref={viewer}
@@ -178,8 +235,18 @@ function MediaGallery({ media }: { media: ProjectMedia[] }) {
             <Minimize size={20} aria-hidden="true" />
           </button>
         </div>
-        <div {...(expanded && swipe)} tabIndex={zoomed ? 0 : undefined} className="flex min-h-0 flex-1 overflow-auto overscroll-contain">
-          {expanded && content}
+        <div {...(expanded && swipe)} className="gallery-viewport flex min-h-0 flex-1 overflow-auto overscroll-contain">
+          {expanded && (isVideo ? content : (
+            <button
+              type="button"
+              aria-label={projects.returnToProjectLabel}
+              className="gallery-minimize"
+              style={{ width: ratio ? `min(${scale}cqw, ${scale * ratio}cqh)` : "100%" }}
+              {...press}
+            >
+              {content}
+            </button>
+          ))}
         </div>
         {multiple && <div className="flex items-center justify-center gap-6 text-sm">{previous}{counter}{next}</div>}
       </dialog>

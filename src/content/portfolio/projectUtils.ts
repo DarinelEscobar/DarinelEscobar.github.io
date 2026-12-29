@@ -1,6 +1,7 @@
 import type { ProjectData, ProjectMedia, ProjectQuickView, ProjectSource } from "./types";
 
 interface RawProjectData {
+  id: string;
   name: string;
   Project_Overview?: string;
   project_overview?: string;
@@ -105,6 +106,7 @@ export function buildProjects(
     );
 
     return {
+      id: project.id,
       source,
       name: translatedProject?.name ?? project.name,
       Project_Overview:

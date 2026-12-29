@@ -147,7 +147,7 @@ Comprobar con npm run lint, npm run build y node --test tests/portfolio-projects
 
 ### Revisión editorial y visual posterior
 
-- Las fechas marcadas como «Actividad documentada en Git» delimitan el primer y último commit propio observado, no una relación laboral ni la duración total del producto. La marca se aplica únicamente a estas siete fichas.
+- Las siete fichas con `date_source` igual a `git` presentan el «Periodo de participación» entre el primer y el último commit propio observados. Esos días delimitan las contribuciones verificadas y no acreditan fechas contractuales ni la duración total del producto.
 - El catálogo y la cotización EcoBrush, las preguntas y la galería de TuxVentas y las pantallas de documento y cotización de Voldo contienen modificaciones temporales del DOM. Son ejemplos ilustrativos identificados en cada pie de imagen, no transacciones ni archivos guardados.
 - Los tres diagramas son interpretaciones resumidas: Resident Check se basa en cambios propios de acceso y reportes; IMCHISSA en la integración CMS/sitio desarrollada en equipo; TuxVentas en migraciones, controladores y `specs/ERD.md`. No representan esquemas completos ni autoría exclusiva.
 - TuxVentas no se presenta con pasarela de pagos: su especificación describe acuerdos entre usuarios. La atribución del QR se limita a su interfaz.

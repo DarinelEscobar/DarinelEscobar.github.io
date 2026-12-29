@@ -5,133 +5,145 @@ import { buildProjects, type ProjectTranslation } from "./projectUtils";
 const personalProjects = projectsSource.projects.personal_projects;
 
 const englishTranslations: Record<string, ProjectTranslation> = {
+  "Finance App (Nivo)": {
+    "name": "Nivo — Personal finance"
+  },
   "Personal Portfolio Website": {
+    name: "Personal portfolio",
     Project_Overview:
-      "A personal portfolio focused on presenting projects and technical skills in an interactive and responsive way.",
+      "I organized my work into a catalog with a page for each project. Visitors can review my contributions, check technical details and browse images on mobile or desktop.",
     description:
-      "Development of a modern portfolio built with React and Tailwind CSS, enhanced with Framer Motion animations. It allows visitors to explore projects, review technical details, and get in touch through integrated contact flows.",
-    role: "Solo Developer",
+      "I designed and built my portfolio in React to show my role in each project and the technologies I used.",
+    role: "Sole developer",
     technologies: {
       Frontend: ["React", "Tailwind CSS", "Framer Motion", "HTML", "CSS"],
       Design: ["Figma"],
       Deployment: ["GitHub Pages"],
     },
     responsibilities: [
-      "Design the component architecture and navigation flow.",
-      "Implement a responsive layout across different screen sizes.",
-      "Integrate polished Framer Motion animations to highlight key sections.",
+      "I designed the site’s components and navigation.",
+      "I adapted the layout to different screen sizes with Tailwind CSS.",
+      "I used Framer Motion to highlight key sections.",
     ],
     achievements: [
-      "Presented personal projects and professional experience in one place.",
-      "The modular structure enabled future content updates without friction.",
-      "Delivered a fully responsive experience with strong performance on mobile devices.",
+      "I separated content from components so I could update projects without rebuilding the layout."
     ],
     quick_view: {
       summary:
-        "Responsive portfolio built to present projects, technical strengths, and contact paths in a recruiter-friendly scan.",
-      impact_label: "Personal brand",
+        "This site brings together my personal projects, professional experience and contact details.",
+      impact_label: "Web development",
     },
-    mediaDescriptions: ["Main portfolio section with a modern visual design."],
+    mediaDescriptions: ["An earlier version of the portfolio home page showing my name and profession."],
   },
   "ChatGPT-SmartNavbar": {
     Project_Overview:
-      "A Chrome extension designed to speed up the ChatGPT workflow through shortcuts and smarter prompt management.",
+      "Users can create custom categories and search for prompts by fragments of text. The extension suggests matches as they type and keeps their preferences between sessions.",
     description:
-      "The extension adds an intuitive and dynamic navigation layer to the ChatGPT interface, enabling prompt search and organization, plus custom categories to manage templates and frequent messages more efficiently.",
-    role: "Frontend Developer",
+      "I built a navigation bar for accessing templates and frequently used prompts inside ChatGPT.",
+    role: "Frontend developer",
     technologies: {
-      "Browser Extension": ["JavaScript", "Chrome APIs"],
+      "Browser extension": ["JavaScript", "Chrome APIs"],
       Styling: ["Tailwind CSS", "Bootstrap (optional)"],
-      Tools: ["npm", "Webpack", "Postman"],
+      Tools: ["npm", "Webpack", "Postman"]
     },
     responsibilities: [
-      "Develop the extension interface with JavaScript and Tailwind CSS.",
-      "Configure build and packaging scripts for the Chrome extension.",
-      "Implement autocomplete and prompt organization features across multiple categories.",
-      "Optimize performance through DOM observation and dynamic content updates.",
+      "I built the interface with JavaScript and Tailwind CSS.",
+      "I configured build and packaging scripts for Chrome.",
+      "I implemented autocomplete and prompt categories.",
+      "I observed DOM changes to keep the content in sync with the page.",
     ],
     achievements: [
-      "Provided shortcuts for organizing and finding prompts within the extension.",
-      "Implemented a flexible search system that supports incomplete words and multiple fragments.",
-      "Added automatic preference persistence to make continued use smoother.",
+      "Search supports partial words and multiple text fragments.",
+      "The extension saves preferences automatically."
     ],
     quick_view: {
       summary:
-        "Chrome extension that speeds up prompt retrieval, organization, and reuse directly inside ChatGPT.",
-      impact_label: "Prompt workflow",
+        "A Chrome extension for finding, organizing and reusing prompts in ChatGPT.",
+      impact_label: "Chrome extension",
     },
-    client: "Personal Project",
-    mediaDescriptions: ["Main extension view showing the smart navigation bar."],
+    client: "Personal project",
+    mediaDescriptions: ["Reference wireframe of a web page. It does not show the extension in use."],
   },
 };
 
 const spanishTranslations: Record<string, ProjectTranslation> = {
   "Personal Portfolio Website": {
-    role: "Desarrollador unico",
+    name: "Portafolio personal",
+    client: "Proyecto personal",
+    role: "Desarrollador independiente",
     technologies: {
       Frontend: ["React", "Tailwind CSS", "Framer Motion", "HTML", "CSS"],
-      Diseno: ["Figma"],
-      Despliegue: ["GitHub Pages"],
+      Diseño: ["Figma"],
+      Despliegue: ["GitHub Pages"]
     },
   },
   "ChatGPT-SmartNavbar": {
-    role: "Desarrollador Frontend",
+    role: "Desarrollador frontend",
     technologies: {
-      "Extension de Navegador": ["JavaScript", "Chrome APIs"],
+      "Extensión del navegador": ["JavaScript", "Chrome APIs"],
       Estilos: ["Tailwind CSS", "Bootstrap (opcional)"],
-      Herramientas: ["npm", "Webpack", "Postman"],
+      Herramientas: ["npm", "Webpack", "Postman"]
     },
     client: "Proyecto personal",
   },
   "Finance App (Nivo)": {
-    "Project_Overview": "Una aplicación personal en Flutter para mantener registros financieros en el dispositivo. Reúne movimientos, efectivo, presupuestos, metas de ahorro y operaciones recurrentes.",
-    "description": "Finanzas personales en el dispositivo: movimientos, presupuestos y reportes de gastos.",
-    "role": "Desarrollador de proyecto personal",
+    "name": "Nivo — Finanzas personales",
+    "technologies": {
+      "Móvil": ["Flutter", "Dart", "Material"],
+      "Base de datos": ["Drift", "SQLite"]
+    },
+    "Project_Overview": "Nivo reúne el control del efectivo, los ingresos y los gastos en un registro personal. Los movimientos recurrentes se pueden consultar junto con los presupuestos y las metas de ahorro.",
+    "description": "Desarrollé una aplicación en Flutter que guarda los movimientos financieros en el dispositivo con Drift y SQLite.",
+    "role": "Desarrollador móvil",
     "responsibilities": [
-      "Desarrollé la aplicación Flutter y la persistencia local con Drift y SQLite.",
-      "Implementé captura y filtros de movimientos, seguimiento de efectivo y reportes por período.",
-      "Construí herramientas de presupuestos, metas de ahorro y movimientos recurrentes y refiné la interfaz móvil."
+      "Implementé el almacenamiento local de los registros financieros.",
+      "Añadí el registro y filtrado de movimientos, el seguimiento del efectivo y los reportes por periodo.",
+      "Desarrollé las vistas de presupuestos, metas de ahorro y movimientos recurrentes."
     ],
     "achievements": [
-      "Generé versiones Android y documenté vistas de movimientos y reportes por categoría."
+      "Generé versiones para Android y documenté las vistas de movimientos y reportes por categoría."
     ],
     "client": "Proyecto personal",
     "quick_view": {
-      "summary": "Finanzas personales en el dispositivo: movimientos, presupuestos y reportes de gastos.",
-      "impact_label": "Finanzas personales"
+      "summary": "Nivo permite registrar gastos, planear presupuestos y consultar reportes por categoría desde el teléfono.",
+      "impact_label": "Presupuestos y gastos"
     },
     "mediaDescriptions": [
-      "Nivo: portada conceptual del portafolio; no es una captura del producto.",
-      "Inicio: panorama financiero con datos de muestra, demo Android.",
-      "Movimientos: ingresos y gastos de muestra, demo Android.",
-      "Reportes por categoría: gastos de muestra, demo Android.",
-      "Configuración con accesos a presupuestos, metas de ahorro y movimientos recurrentes, demo Android."
+      "Portada conceptual de Nivo creada para el portafolio. No es una captura del producto.",
+      "Resumen financiero con datos de muestra en la demostración para Android.",
+      "Ingresos y gastos de ejemplo en la demostración para Android.",
+      "Gastos de ejemplo agrupados por categoría en la demostración para Android.",
+      "Configuración de presupuestos, metas de ahorro y movimientos recurrentes en la demostración para Android."
     ]
   },
   "FitLog": {
-    "Project_Overview": "Una aplicación personal para organizar rutinas y conservar registros de entrenamiento en el dispositivo. Incluye sesiones activas, historial por ejercicio y respaldos locales.",
-    "description": "Entrenamiento personal: rutinas, sesiones activas y seguimiento de progreso.",
-    "role": "Desarrollador de proyecto personal",
+    "technologies": {
+      "Móvil": ["Flutter", "Dart", "Riverpod", "Material"],
+      "Base de datos": ["SQLite"]
+    },
+    "Project_Overview": "Durante una sesión se pueden registrar el peso, las repeticiones, las repeticiones en reserva (RIR) y los descansos. El historial semanal y las gráficas de rendimiento permiten revisar la evolución de cada ejercicio.",
+    "description": "Desarrollé una aplicación de entrenamiento en Flutter que guarda las sesiones en el teléfono y permite exportar e importar respaldos.",
+    "role": "Desarrollador móvil",
     "responsibilities": [
-      "Desarrollé gestión de rutinas, sesiones activas y registro de series con peso, repeticiones, RIR y descanso.",
-      "Implementé historial de entrenamientos, progreso por ejercicio y vistas de rendimiento.",
-      "Desarrollé persistencia local, respaldos ZIP/XLSX e interfaces de resumen de sesión."
+      "Implementé la gestión de rutinas, las sesiones activas y el registro de series.",
+      "Creé el historial, las gráficas de progreso y los resúmenes de sesión.",
+      "Añadí almacenamiento local y respaldos en formatos ZIP y XLSX."
     ],
     "achievements": [
-      "Generé versiones Android con registros de entrenamiento y respaldos locales."
+      "Generé versiones para Android con registro de entrenamientos y respaldos locales."
     ],
     "client": "Proyecto personal",
     "quick_view": {
-      "summary": "Entrenamiento personal: rutinas, sesiones activas y seguimiento de progreso.",
+      "summary": "FitLog permite planear rutinas, registrar cada serie durante el entrenamiento y consultar el progreso por ejercicio.",
       "impact_label": "Registro de entrenamiento"
     },
     "mediaDescriptions": [
-      "FitLog: portada conceptual del portafolio; no es una captura del producto.",
-      "Biblioteca de rutinas con entrenamientos ficticios, demo Android.",
-      "Sesión activa con series ficticias, demo Android.",
-      "Panel de rendimiento con datos ficticios, demo Android.",
-      "Historial por semana con sesiones ficticias, demo Android.",
-      "Opciones de exportación e importación de respaldos locales, demo Android."
+      "Portada conceptual de FitLog creada para el portafolio. No es una captura del producto.",
+      "Biblioteca de rutinas con entrenamientos ficticios en la demostración para Android.",
+      "Sesión activa con series de ejemplo en la demostración para Android.",
+      "Panel de rendimiento con datos ficticios en la demostración para Android.",
+      "Historial semanal con sesiones ficticias en la demostración para Android.",
+      "Opciones de exportación e importación de respaldos locales en la demostración para Android."
     ]
   },
 };

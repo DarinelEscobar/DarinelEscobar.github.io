@@ -5,6 +5,30 @@ import { buildProjects, type ProjectTranslation } from "./projectUtils";
 const experienceProjects = experienceSource.experience.projects;
 
 const englishTranslations: Record<string, ProjectTranslation> = {
+  "University Systems Migration": {
+    "name": "UNICACH — University systems migration"
+  },
+  "Web Platform for Educational Offerings in Chiapas": {
+    "name": "COEPES Chiapas — University programs"
+  },
+  "Administrative System for University Programs": {
+    "name": "COEPES Chiapas — Program administration"
+  },
+  "EZTICKET - Event Ticketing and Access Control Platform": {
+    "name": "EZTICKET — Ticket sales and admission"
+  },
+  "Landing Page for Chiapas Events - Anytime Fitness Tuxtla": {
+    "name": "Chiapas Events — Event calendar"
+  },
+  "AMIFIT Cobro App": {
+    "name": "AMIFIT Cobro — Member payments"
+  },
+  "AMIFIT App": {
+    "name": "AMIFIT — Gym management"
+  },
+  "Lavafy - Professional Car Wash Management Platform": {
+    "name": "Lavafy — Car wash management"
+  },
   "EcoBrush — POS & CEDIS": { mediaUrls: [undefined, undefined, undefined, undefined, "assets/images/EcoBrush/contributions-en.svg"] },
   "Voldo": { mediaUrls: [undefined, undefined, undefined, undefined, "assets/images/Voldo/contributions-en.svg"] },
   "Resident Check": { mediaUrls: [undefined, undefined, undefined, "assets/images/ResidentCheck/contributions-en.svg"] },
@@ -14,8 +38,8 @@ const englishTranslations: Record<string, ProjectTranslation> = {
 
 const spanishTranslations: Record<string, ProjectTranslation> = {
   "University Systems Migration": {
-    "name": "Migración de sistemas universitarios",
-    "Project_Overview": "La UNICACH quería que los egresados y el personal siguieran usando los mismos formularios y reportes después de la migración. Ejecuté ambas versiones en Docker y comparé las pantallas, los registros en Oracle y los PDF. En el Depósito Dental seguí un artículo de prueba desde la entrada hasta la salida y la cancelación de ambos movimientos para comprobar que el kárdex coincidiera con las existencias.",
+    "name": "UNICACH — Migración de sistemas universitarios",
+    "Project_Overview": "La UNICACH quería conservar los formularios y reportes que usaban los egresados y el personal. Ejecuté ambas versiones en Docker y comparé las pantallas, los registros en Oracle y los PDF. En el Depósito Dental registré la entrada y la salida de un artículo de prueba y cancelé ambos movimientos para comprobar que el kárdex coincidiera con las existencias.",
     "description": "Migré tres aplicaciones de la UNICACH de CodeIgniter 3 a CodeIgniter 4 con PHP 8.4 y verifiqué que los procesos principales generaran los mismos registros y reportes.",
     "role": "Desarrollador PHP",
     "technologies": {
@@ -45,7 +69,7 @@ const spanishTranslations: Record<string, ProjectTranslation> = {
       "Corregí el cálculo del saldo inicial del kárdex por artículo. Los saldos iniciales y finales coincidieron con el reporte anterior en los 17 casos con movimientos."
     ],
     "quick_view": {
-      "summary": "Migré a CodeIgniter 4 tres sistemas con Oracle para la encuesta de Egresados, el Padrón de Egreso y el inventario del Depósito Dental.",
+      "summary": "Migré a CodeIgniter 4 tres sistemas con Oracle para encuestas de egresados, registros de egreso e inventario dental.",
       "impact_label": "CodeIgniter 3 → 4"
     },
     "mediaDescriptions": [
@@ -57,9 +81,9 @@ const spanishTranslations: Record<string, ProjectTranslation> = {
     ]
   },
   "FREX Club": {
-    "Project_Overview": "FREX Club permite que cada negocio opere su propio programa de fidelización y que sus clientes reúnan tarjetas y beneficios en una billetera Flutter. Fui el único desarrollador freelance, responsable de la planificación, el panel y la API Laravel, la app y la entrega técnica. Tres decisiones guiaron el MVP: una identidad de cliente con membresías independientes por empresa; un historial de puntos que se corrige mediante nuevos ajustes, sin sobrescribir movimientos; y operaciones en caja a cargo del personal, mientras el cliente consulta sus saldos y recompensas. Las promociones generales y de cumpleaños se incorporaron en iteraciones posteriores. El periodo presentado es junio–septiembre de 2026; las capturas y el video promocional conceptual corresponden a trabajo posterior de octubre de 2026 y utilizan datos demostrativos.",
-    "description": "Desarrollo integral de una plataforma de fidelización: administración de negocios en Laravel, API REST protegida y billetera Flutter para tarjetas, puntos, recompensas y promociones.",
-    "role": "Desarrollador full stack freelance",
+    "Project_Overview": "Fui el único desarrollador independiente del proyecto, desde la definición del alcance hasta la entrega técnica. En la primera versión, el personal registraba las compras y los canjes en caja. Los clientes podían consultar sus beneficios por comercio. Más adelante incorporé promociones generales y de cumpleaños. El trabajo presentado abarca de junio a septiembre de 2026. Las capturas y el video promocional conceptual se prepararon en octubre de 2026 con datos de demostración.",
+    "description": "Desarrollé el panel de administración en Laravel, la API REST protegida y la billetera en Flutter para consultar puntos, canjear recompensas y recibir promociones.",
+    "role": "Desarrollador independiente full stack",
     "technologies": {
       "Móvil": [
         "Flutter",
@@ -87,22 +111,21 @@ const spanishTranslations: Record<string, ProjectTranslation> = {
       ]
     },
     "responsibilities": [
-      "Definir el MVP con roles de plataforma, empresa, personal y cliente, manteniendo manuales la operación en caja y la activación de suscripciones en el alcance inicial.",
-      "Modelar una identidad global de cliente con membresías por empresa, tarjetas con marca propia, saldos y catálogos de recompensas independientes.",
-      "Implementar acumulación, canje asistido por personal e historial de puntos sin sobrescritura, con ajustes y reversos para conservar la trazabilidad.",
-      "Construir el panel Laravel, la API REST protegida y la billetera Flutter, con acceso por enlace y almacenamiento seguro de la sesión.",
-      "Ampliar el producto con promociones generales y de cumpleaños a partir de requerimientos posteriores, conectando su configuración con la experiencia del cliente.",
-      "Documentar contratos de API, operación, arquitectura y entrega; apoyar la comunicación del producto con un video promocional conceptual posterior."
+      "Definí los permisos de la plataforma, los negocios, el personal y los clientes. La primera versión mantuvo la operación en caja y la activación de suscripciones en manos del personal.",
+      "Modelé una cuenta por cliente con membresías, tarjetas, saldos y catálogos de recompensas independientes para cada comercio.",
+      "Implementé la acumulación de puntos y los canjes asistidos. Registré los ajustes y las reversiones como movimientos nuevos para conservar el historial.",
+      "Conecté el panel y la billetera mediante la API e implementé el acceso por enlace y el almacenamiento seguro de la sesión.",
+      "Vinculé la configuración de promociones del negocio con las ofertas que aparecen en la app.",
+      "Documenté los contratos de la API, la arquitectura, la operación y la entrega técnica."
     ],
     "achievements": [
-      "Entregué la plataforma del negocio y la app del cliente de forma integral, desde la definición del alcance hasta la documentación técnica.",
-      "Habilité varias membresías para una misma persona, conservando independientes los puntos y beneficios de cada negocio.",
-      "Hice trazables las operaciones en caja mediante un historial de acumulaciones, canjes, ajustes y reversos.",
-      "Amplié el MVP con flujos documentados de promociones y expliqué el producto a sus compradores empresariales mediante una pieza promocional conceptual."
+      "Entregué el panel y la app conectados. Cada cliente puede usar varias tarjetas sin mezclar puntos ni beneficios de distintos negocios.",
+      "El personal puede rastrear las compras, los canjes y las correcciones en el historial de puntos.",
+      "Documenté las promociones y usé un video conceptual para explicar el producto a empresas interesadas."
     ],
     "quick_view": {
-      "summary": "Un producto de fidelización completo: administración Laravel, API protegida y billetera nativa Flutter para tarjetas, puntos y recompensas.",
-      "impact_label": "Web + móvil",
+      "summary": "Cada negocio administra su programa de lealtad y los clientes reúnen sus tarjetas y beneficios en una sola app.",
+      "impact_label": "Web y móvil",
       "stack_highlights": [
         "Laravel",
         "Flutter",
@@ -110,458 +133,476 @@ const spanishTranslations: Record<string, ProjectTranslation> = {
       ]
     },
     "mediaDescriptions": [
-      "FREX Club conecta la operación del negocio con la billetera nativa del cliente. Datos demostrativos.",
-      "FREX Club — video promocional V6.2 con la voz de V6, octubre de 2026. Narración en español con subtítulos; interfaces ilustrativas explican recompensas, puntos y canjes asistidos por el personal.",
-      "Una persona, varios comercios: cada tarjeta conserva su marca, saldo y beneficios independientes.",
-      "El cliente presenta el QR de su membresía en tienda; el personal identifica la tarjeta para operar el programa. El código público está protegido.",
-      "El personal registra una compra de $950 MXN; la regla configurada calcula 95 puntos. Ejemplo demostrativo de operación en caja.",
-      "El cliente consulta un saldo de 566 puntos y sus movimientos recientes. Cada operación conserva su trazabilidad en el historial.",
-      "La app explica el costo y el progreso de las recompensas. El cliente solicita el beneficio y el personal realiza el canje en tienda.",
-      "El negocio configura la imagen, el beneficio y las condiciones que sus clientes verán en la app.",
-      "La promoción presenta al cliente la identidad del comercio, el beneficio y las condiciones en un mismo lugar.",
-      "El negocio consulta compras mensuales, rankings y saldos. Todas las cifras visibles son demostrativas; no representan resultados comerciales medidos."
+      "Portada de FREX Club con el panel del negocio y la billetera del cliente. Los datos son de demostración.",
+      "Video promocional conceptual V6.2 de octubre de 2026, con la voz de la versión 6. La narración en español y los subtítulos en inglés explican las recompensas, los puntos y el canje asistido mediante interfaces ilustrativas.",
+      "Tarjetas de varios comercios en una misma billetera, cada una con su marca, saldo y beneficios.",
+      "El cliente muestra su código QR en tienda para que el personal identifique la membresía. El código está protegido en la imagen pública.",
+      "Ejemplo de una compra de $950 MXN que genera 95 puntos según la regla del negocio.",
+      "Tarjeta con un saldo de 566 puntos y el historial de movimientos recientes.",
+      "Costo en puntos y avance hacia cada recompensa. El cliente solicita el beneficio en la app y el personal completa el canje en tienda.",
+      "El negocio configura la imagen, el beneficio y las condiciones de la promoción.",
+      "La app muestra el comercio, el beneficio y las condiciones de la promoción al cliente.",
+      "Panel de compras mensuales, clasificaciones y saldos. Todas las cifras son de demostración y no representan resultados comerciales medidos."
     ]
   },
   "Web Platform for Educational Offerings in Chiapas": {
+    name: "COEPES Chiapas — Oferta universitaria",
     Project_Overview:
-      "Este proyecto tuvo como objetivo crear una plataforma web centralizada para ayudar a estudiantes de Chiapas a explorar programas universitarios con facilidad. La plataforma ofrece una base de datos estructurada con informacion detallada sobre carreras, requisitos de admision, costos y datos institucionales. Incluye herramientas intuitivas de busqueda y filtrado para comparar opciones de forma eficiente, ademas de permitir la descarga de planes de estudio y recordatorios para fechas clave de inscripcion.",
+      "Para comparar opciones de distintas universidades, los estudiantes necesitan consultar los mismos datos de cada carrera. Organicé los requisitos, los costos y la información de contacto en fichas con una estructura común. Desde ahí pueden descargar planes de estudio y configurar recordatorios.",
     description:
-      "Desarrollo de una plataforma web para que estudiantes consulten y exploren la oferta universitaria en Chiapas desde una fuente centralizada con informacion detallada sobre carreras, criterios de admision y costos. La plataforma incluye busqueda y filtros, detalle de programas, requisitos, desglose de costos e informacion de contacto.",
-    role: "Desarrollador Full-stack",
+      "Desarrollé la consulta pública de programas universitarios con filtros, fichas de admisión y desglose de costos.",
+    role: "Desarrollador full stack",
     technologies: {
       Frontend: ["React", "Vite", "Tailwind CSS"],
       Backend: ["PHP", "CodeIgniter 4"],
-      Herramientas: ["ShadCN/UI", "framer-motion", "Postman", "Eraser.io"],
-      "Gestion del Proyecto": ["Jira", "GitHub"],
+      Herramientas: ["shadcn/ui", "Framer Motion", "Postman", "Eraser.io"],
+      "Gestión de proyectos": ["Jira", "GitHub"]
     },
     responsibilities: [
-      "Disenar e implementar la interfaz de usuario con React y Vite.",
-      "Desarrollar APIs REST seguras con PHP CodeIgniter 4, incluyendo hashing de contrasenas y rutas protegidas.",
-      "Disenar endpoints escalables para estadisticas publicas y operaciones administrativas.",
-      "Implementar paginacion en los endpoints para optimizar el rendimiento con mas de 1,000 universidades.",
-      "Asegurar la estandarizacion de datos para facilitar la comparacion de programas educativos.",
-      "Implementar herramientas para descargar planes de estudio y perfiles institucionales en PDF.",
-      "Desarrollar funciones para configurar recordatorios de fechas importantes como inscripciones y examenes.",
+      "Construí la interfaz con React y Vite.",
+      "Desarrollé las API REST con PHP y CodeIgniter 4, protegí las rutas y apliqué funciones hash a las contraseñas.",
+      "Diseñé las consultas de estadísticas públicas y las operaciones administrativas.",
+      "Implementé la paginación para consultar más de 1,000 registros del catálogo universitario por grupos.",
+      "Normalicé los datos de las instituciones para facilitar la comparación de programas.",
+      "Habilité la descarga de planes de estudio y perfiles institucionales en PDF.",
+      "Incorporé recordatorios de inscripciones y exámenes.",
     ],
     achievements: [
-      "Implementación de paginación para el catálogo de programas educativos.",
-      "Información de universidades y programas reunida en una plataforma pública con búsqueda.",
-      "Herramientas para comparar programas y descargar información académica.",
+      "El catálogo público reúne la oferta de distintas instituciones en una sola búsqueda.",
+      "Los estudiantes pueden guardar programas en favoritos y conservar una copia de la información académica."
     ],
     quick_view: {
       summary:
-        "Plataforma publica para comparar programas academicos, revisar admisiones y explorar opciones educativas con lectura rapida.",
-      impact_label: "1,000+ programas",
+        "Los estudiantes pueden comparar carreras en Chiapas, revisar costos y requisitos de admisión y guardar sus favoritas.",
+      impact_label: "Catálogo universitario",
     },
     mediaDescriptions: [
-      "Seccion de favoritos donde los usuarios pueden guardar programas preferidos.",
-      "Vista del programa universitario mostrada en modo oscuro.",
-      "Vista del programa universitario mostrada en modo claro.",
-      "Panel principal con un resumen general de los programas universitarios.",
-      "Barra lateral que muestra los programas marcados como favoritos.",
+      "Programas universitarios guardados en favoritos.",
+      "Ficha de un programa universitario en modo oscuro.",
+      "Ficha de un programa universitario en modo claro.",
+      "Página principal con la oferta de programas universitarios.",
+      "Barra lateral con los programas favoritos.",
     ],
   },
   "Administrative System for University Programs": {
+    name: "COEPES Chiapas — Administración de programas",
     Project_Overview:
-      "Este sistema fue desarrollado para ayudar a administradores universitarios a gestionar informacion academica con mayor eficiencia. Permite crear, modificar y eliminar datos relacionados con instituciones y programas, ademas de generar reportes estadisticos. El sistema mejora los flujos administrativos con una interfaz intuitiva para usuarios no tecnicos, asegurando precision en los datos y fortaleciendo la interaccion entre instituciones y estudiantes prospecto.",
+      "El equipo administrativo necesitaba mantener actualizada la información del catálogo público. Integré la vista pública de React en el proyecto de CodeIgniter y adapté el panel para que el personal pudiera crear, editar y eliminar registros sin conocimientos técnicos.",
     description:
-      "El modulo administrativo fue disenado para gestionar datos universitarios, incluyendo la creacion, modificacion y eliminacion de informacion sobre instituciones, programas y otros registros relevantes. Tambien facilita la generacion de estadisticas generales de uso para mantener una administracion efectiva de la informacion.",
-    role: "Desarrollador Full-stack",
+      "Desarrollé el panel donde las universidades gestionan sedes, programas y promociones y consultan estadísticas de uso.",
+    role: "Desarrollador full stack",
     technologies: {
       Frontend: ["HTML", "CSS", "JavaScript", "Bootstrap", "React", "Vite"],
       Backend: ["PHP", "CodeIgniter 4"],
-      "Base de Datos": ["MySQL"],
-      Arquitectura: ["MVC (Model-View-Controller)"],
-      APIs: ["RESTful APIs"],
-      "Gestion del Proyecto": ["Jira", "GitHub"],
-      Herramientas: ["Postman", "Eraser.io"],
+      "Base de datos": ["MySQL"],
+      Arquitectura: ["MVC (modelo-vista-controlador)"],
+      API: ["API REST"],
+      "Gestión de proyectos": ["Jira", "GitHub"],
+      Herramientas: ["Postman", "Eraser.io"]
     },
     responsibilities: [
-      "Desarrollar el backend con CodeIgniter 4 siguiendo una arquitectura MVC.",
-      "Disenar la interfaz administrativa con Bootstrap para un layout responsivo y accesible.",
-      "Crear APIs REST seguras para insercion y consulta de datos.",
-      "Integrar el modulo publico en React dentro del proyecto CodeIgniter como vista precompilada, usando Bootstrap y Tailwind CSS en el mismo sistema.",
-      "Desarrollar un modulo para generar estadisticas generales de uso.",
-      "Implementar funcionalidades para que administradores gestionen programas academicos, promociones y actualizaciones.",
-      "Asegurar exactitud y actualizacion oportuna de la informacion educativa publicada.",
-      "Monitorear metricas clave y recopilar retroalimentacion de usuarios para mejorar la usabilidad.",
+      "Desarrollé el backend en CodeIgniter 4 con la arquitectura modelo-vista-controlador.",
+      "Diseñé una interfaz adaptable y accesible con Bootstrap.",
+      "Creé API REST protegidas para registrar y consultar datos.",
+      "Integré la vista pública precompilada de React y combiné Bootstrap y Tailwind CSS en el mismo proyecto.",
+      "Implementé reportes de actividad y visitas por universidad.",
+      "Habilité la gestión de programas, promociones y actualizaciones de cada institución.",
+      "Revisé la precisión y vigencia de los datos publicados.",
+      "Analicé las métricas de uso y recogí comentarios de los usuarios para mejorar la interfaz.",
     ],
     achievements: [
-      "Entrega de un sistema eficiente y seguro para agilizar tareas administrativas del personal universitario.",
-      "Interfaz intuitiva que facilito la operacion para usuarios no tecnicos.",
-      "Plataforma que permite a las instituciones gestionar sus programas, promociones y actualizaciones con menor dependencia de procesos manuales.",
-      "Sistema para generar reportes con el numero de visitas a cada universidad dentro de la plataforma.",
-      "Información de instituciones y programas centralizada para su actualización administrativa.",
+      "Las instituciones pueden mantener sus fichas y programas desde un solo panel.",
+      "Los reportes permiten consultar las visitas de cada universidad y filtrar las estadísticas de uso."
     ],
     quick_view: {
       summary:
-        "Sistema administrativo para gestionar instituciones, programas y estadisticas con un back office mas claro y operativo.",
-      impact_label: "Admin + stats",
+        "El personal universitario actualiza la oferta académica y consulta las visitas que recibe cada institución.",
+      impact_label: "Gestión académica",
     },
     mediaDescriptions: [
-      "Pantalla de inicio de sesion de la plataforma con funciones de autenticacion.",
-      "Panel de estadisticas generales con actividad de usuarios y metricas del sistema.",
-      "Desglose detallado de estadisticas en un formato alterno para analisis.",
-      "Vista completa del panel estadistico con distintas opciones de filtrado.",
-      "Ventana modal que muestra las sedes disponibles.",
-      "Vista de ubicaciones universitarias con las sedes disponibles en el mapa.",
+      "Inicio de sesión del personal administrativo.",
+      "Panel con estadísticas de uso y actividad de los usuarios.",
+      "Desglose de las estadísticas de la plataforma.",
+      "Vista completa del panel de estadísticas con opciones de filtrado.",
+      "Ventana con la lista de sedes disponibles.",
+      "Mapa de las sedes universitarias.",
     ],
   },
   "EZTICKET - Event Ticketing and Access Control Platform": {
+    name: "EZTICKET — Venta de boletos y control de acceso",
     Project_Overview:
-      "EZTICKET es una plataforma full-stack de ticketing construida para centralizar la publicacion, venta y validacion de boletos para eventos. El sistema soporta tres roles operativos: Administrador, Cliente y Recepcionista/Validador. Incluye sitio publico, compra por secciones o asientos asignados, checkout con Mercado Pago, emision de boletos digitales con QR, validacion de accesos, metricas en vivo, reportes exportables, gestion documental legal y una fila virtual para picos de trafico.",
+      "Los organizadores configuran el recinto y el precio por zona o asiento. Mientras el cliente paga, el sistema mantiene su reserva. Si el pago vence o falla, libera los lugares. El personal de acceso valida los boletos y los organizadores pueden seguir la asistencia durante el evento.",
     description:
-      "Desarrollo de una plataforma web lista para produccion para organizadores de eventos, capaz de gestionar artistas, recintos, configuracion de asientos, eventos, compras y validacion de accesos. El sistema combina un catalogo publico de eventos con un panel administrativo y un modulo para recepcion, cubriendo la operacion de punta a punta desde la publicacion hasta la validacion y el reporte postventa.",
-    role: "Desarrollador Full-stack",
+      "Desarrollé herramientas para publicar eventos, vender boletos y validar entradas en tiempo real. La plataforma conecta el catálogo público, el panel de organización y el lector de códigos QR.",
+    role: "Desarrollador full stack",
     technologies: {
       Frontend: ["Laravel Blade", "Livewire 3", "Tailwind CSS", "Flowbite", "JavaScript", "Vite"],
       Backend: ["PHP 8.1", "Laravel 10", "MySQL"],
-      Herramientas: ["Mercado Pago SDK", "Endroid QR Code", "DomPDF", "PhpSpreadsheet", "Composer", "Git"],
-      "Gestion del Proyecto": ["Bitbucket"],
+      Herramientas: ["Mercado Pago SDK", "Endroid QR Code", "Dompdf", "PhpSpreadsheet", "Composer", "Git"],
+      "Gestión de proyectos": ["Bitbucket"]
     },
     responsibilities: [
-      "Desarrollar la experiencia publica para explorar eventos, ver detalles y comprar boletos por seccion o asiento asignado.",
-      "Construir el panel administrativo para gestionar artistas, recintos, eventos, secciones, filas, distribuciones de asientos, compras, branding y documentos legales.",
-      "Integrar Mercado Pago para checkout, manejo de estados de pago, procesamiento de webhooks y liberacion de reservas en pagos fallidos o expirados.",
-      "Implementar la generacion de codigos QR y el render de boletos digitales para compras aprobadas, incluyendo los flujos de validacion en accesos.",
-      "Crear modulos de metricas y reportes con resumenes de ventas, validaciones de asistencia y exportacion a Excel.",
-      "Desarrollar un sistema de fila virtual con heartbeat y verificacion de disponibilidad para proteger el flujo de compra en picos de trafico.",
-      "Modelar y mantener estructuras de base de datos para eventos, recintos, boletos, validaciones, seguimiento de usuarios y ciclos de compra.",
+      "Implementé el catálogo de eventos y la compra por zona o asiento asignado.",
+      "Desarrollé el panel para gestionar artistas, recintos, filas, asientos, eventos, compras, identidad visual y documentos legales.",
+      "Integré Mercado Pago y procesé sus notificaciones de pago para actualizar las reservas.",
+      "Generé boletos digitales con código QR para compras aprobadas e implementé la validación en los accesos.",
+      "Preparé reportes de ventas y asistencia con exportación a Excel.",
+      "Implementé una fila virtual que comprueba periódicamente la actividad de los usuarios y la disponibilidad de boletos.",
+      "Modelé los datos de eventos, recintos, boletos, validaciones, actividad de usuarios y compras.",
     ],
     achievements: [
-      "Entrega de una plataforma lista para produccion que unifico publicacion de eventos, venta en linea, entrega de boletos digitales y control de acceso en un solo sistema.",
-      "Implementacion completa del flujo de ticketing desde la seleccion y pago hasta la emision QR y la validacion en sitio.",
-      "Mejora del control operativo para administradores mediante metricas en vivo, seguimiento de compras y reportes exportables.",
-      "Inclusion de logica automatica para expiracion y liberacion de reservas, recuperando inventario y evitando asientos bloqueados por pagos incompletos.",
-      "Capacidad de operar escenarios de alta demanda mediante fila virtual y monitoreo de trafico.",
+      "El proceso conecta la publicación del evento con la venta, la emisión de boletos y la validación en el recinto.",
+      "Las reservas vencidas o fallidas devuelven los asientos al inventario de forma automática.",
+      "El equipo puede controlar el acceso a la compra durante picos de demanda y consultar ventas y asistencia en vivo."
     ],
     quick_view: {
       summary:
-        "Plataforma de ticketing con catalogo publico, compra por asientos, checkout, boletos QR y validacion en accesos.",
-      impact_label: "Pagos + QR",
+        "Los asistentes eligen asiento, pagan con Mercado Pago y presentan un boleto digital con código QR al entrar.",
+      impact_label: "Pagos y acceso con QR",
     },
     mediaDescriptions: [
-      "Pagina publica de detalle de evento con informacion, recinto, fecha y llamada principal para comprar boletos.",
-      "Vista de resumen de checkout con boletos seleccionados, totales e integracion de pago con Mercado Pago.",
-      "Panel administrativo con accesos rapidos a artistas, recintos, eventos, usuarios, compras y documentos legales.",
-      "Pantalla de gestion de eventos para crear y configurar eventos, precios, logistica y disponibilidad de venta.",
-      "Dashboard de metricas del evento con ventas, validaciones, ocupacion del recinto y registros de compra.",
-      "Interfaz de escaneo QR para el personal de recepcion que valida accesos en tiempo real.",
-      "Pantalla de fila virtual usada para gestionar posicion y acceso de usuarios durante periodos de alta demanda.",
+      "Ficha pública del evento con fecha, recinto y opción de compra.",
+      "Resumen de boletos y total a pagar con Mercado Pago.",
+      "Panel de administración con accesos a artistas, recintos, eventos, usuarios, compras y documentos legales.",
+      "Configuración de precios, logística y disponibilidad de boletos.",
+      "Panel de ventas, entradas validadas, ocupación del recinto y registros de compra.",
+      "Lector de códigos QR para validar boletos en tiempo real."
     ],
   },
   "Landing Page for Chiapas Events - Anytime Fitness Tuxtla": {
+    name: "Chiapas Events — Agenda de actividades",
     Project_Overview:
-      "Este proyecto consistio en el diseno e implementacion de una landing page promocional para Chiapas Events, desarrollada para Anytime Fitness Tuxtla. La pagina fue creada para promover eventos culturales, recreativos y deportivos en la region, ofreciendo una interfaz moderna y atractiva para visitantes.",
+      "El sitio organiza las actividades por categoría y explica los beneficios de participar. Un carrusel destaca los eventos y una galería permite explorar las imágenes desde distintas pantallas.",
     description:
-      "Desarrollo de una landing page responsiva para mostrar proximos eventos en Chiapas. El sitio destaca categorias de eventos, beneficios de participar e incluye una galeria multimedia. Fue construido con enfoque en diseno visual y experiencia de usuario, asegurando accesibilidad en distintos dispositivos.",
-    role: "Desarrollador Frontend",
+      "Diseñé y desarrollé la página de Chiapas Events para presentar los próximos eventos de Anytime Fitness Tuxtla.",
+    role: "Desarrollador frontend",
     technologies: {
       Frontend: ["React", "Vite", "Tailwind CSS"],
-      Backend: [],
-      Herramientas: ["ShadCN/UI", "Framer Motion", "Figma"],
-      "Gestion del Proyecto": ["GitHub"],
+      Herramientas: ["shadcn/ui", "Framer Motion", "Figma"],
+      "Gestión de proyectos": ["GitHub"]
     },
     responsibilities: [
-      "Disenar la estructura y composicion visual de la landing page con base en la identidad de la marca.",
-      "Implementar un diseno responsivo para asegurar compatibilidad entre desktop y mobile.",
-      "Integrar componentes interactivos, incluyendo carousel para eventos destacados y transiciones animadas.",
-      "Optimizar imagenes para mejorar tiempos de carga y rendimiento.",
-      "Implementar componentes modulares y reutilizables con Tailwind CSS y ShadCN/UI.",
-      "Coordinarse con el cliente para alinear el contenido del sitio con sus objetivos de comunicacion.",
+      "Organicé las secciones y adapté el diseño a la identidad de la marca.",
+      "Ajusté la distribución para computadoras y dispositivos móviles.",
+      "Integré el carrusel de eventos y sus transiciones animadas.",
+      "Optimicé las imágenes para reducir el tiempo de carga.",
+      "Construí componentes reutilizables con Tailwind CSS y shadcn/ui.",
+      "Revisé los textos con el cliente para reflejar sus objetivos de comunicación.",
     ],
     achievements: [
-      "Lanzamiento exitoso de una landing page atractiva y funcional.",
-      "Mayor visibilidad de marca para Anytime Fitness Tuxtla a traves de promocion digital de eventos.",
-      "Interfaz responsiva que se adapta con fluidez a distintos dispositivos.",
-      "Retroalimentacion positiva de usuarios por su simplicidad y facilidad de navegacion.",
+      "Anytime Fitness Tuxtla contó con una página para promocionar sus eventos en línea.",
+      "Los usuarios destacaron la sencillez de la navegación."
     ],
     quick_view: {
       summary:
-        "Landing promocional pensada para escaneo rapido, navegacion responsiva y lanzamiento veloz de campanas.",
-      impact_label: "Lanzamiento rapido",
+        "Una página para descubrir actividades culturales, recreativas y deportivas en Chiapas desde el celular o la computadora.",
+      impact_label: "Página de eventos",
     },
     mediaDescriptions: [
-      "Vista principal de la landing page.",
-      "Vista previa del header en mobile.",
-      "Imagen secundaria del layout mobile.",
-      "Vista previa del footer en mobile.",
+      "Página de inicio de Chiapas Events.",
+      "Encabezado móvil con la opción de consultar los próximos eventos en Chiapas.",
+      "Sección de ventajas con iconos de innovación, calidad, experiencia y soporte en la vista móvil.",
+      "Pie de página móvil con logotipos, enlaces legales y redes sociales.",
     ],
   },
   "AMIFIT Cobro App": {
+    name: "AMIFIT Cobro — Pagos de socios",
     Project_Overview:
-      "Este proyecto se enfoco en el desarrollo de una aplicacion web para gestionar pagos de Anytime Fitness Tuxtla. Permite a los miembros pagar mensualidades, registrar pases y comprar keyfobs mediante una interfaz segura. Integra Stripe para procesamiento de pagos, soporta flujos con QR y ofrece una experiencia responsiva para desktop y mobile.",
+      "La aplicación reúne inscripciones, mensualidades, pases y llaveros de acceso. En React, separé la información del socio, el código QR y el resumen del pago en componentes reutilizables. El backend valida los datos de cada operación y Stripe procesa el cobro.",
     description:
-      "Desarrollo de una aplicacion de cobro responsiva para miembros de Anytime Fitness en Tuxtla. La plataforma permite registrarse, pagar mensualidades y gestionar compras de keyfobs. Fue construida con React e integracion con Stripe, usando una arquitectura modular y componentes reutilizables para facilitar mantenimiento y escalabilidad.",
-    role: "Desarrollador Full-stack",
+      "Desarrollé la aplicación de cobro de Anytime Fitness Tuxtla para que los socios puedan gestionar sus pagos desde el celular o la computadora.",
+    role: "Desarrollador full stack",
     technologies: {
       Frontend: ["React", "Tailwind CSS"],
       Backend: ["PHP", "CodeIgniter 4"],
-      Herramientas: ["Stripe", "React-QR-Code", "Material-UI"],
-      "Gestion del Proyecto": ["GitHub"],
+      Herramientas: ["Stripe", "react-qr-code", "Material-UI"],
+      "Gestión de proyectos": ["GitHub"]
     },
     responsibilities: [
-      "Disenar e implementar flujos de pago para mensualidades, pases y keyfobs.",
-      "Integrar la API de Stripe para procesamiento de pagos seguro y confiable.",
-      "Implementar generacion y escaneo de QR para mejorar la experiencia de pago.",
-      "Desarrollar componentes modulares como CardQR, SocioInfo y Payment Summaries.",
-      "Refactorizar y mantener endpoints para validacion de keyfobs y mensualidades.",
-      "Asegurar una interfaz responsiva y accesible en distintos dispositivos.",
+      "Diseñé los pasos de pago para mensualidades, pases y llaveros de acceso.",
+      "Integré la API de Stripe para procesar los cobros.",
+      "Implementé la generación y lectura de códigos QR.",
+      "Desarrollé los componentes CardQR y SocioInfo y las vistas de resumen del pago.",
+      "Refactoricé las rutas de la API que validan los llaveros y las mensualidades.",
+      "Adapté la interfaz a distintos tamaños de pantalla y revisé su accesibilidad.",
     ],
     achievements: [
-      "Integracion exitosa de Stripe con un flujo de pago basado en QR.",
-      "Despliegue de una aplicacion de cobro completamente funcional en menos de una semana.",
-      "Mayor eficiencia en el cobro de membresias del gimnasio.",
-      "Simplificacion en la gestion de keyfobs y menor carga administrativa.",
+      "Desplegamos una versión funcional de la aplicación de cobro en menos de una semana.",
+      "La integración de códigos QR y Stripe permite completar el pago de la mensualidad y consultar su confirmación.",
+      "La compra y la validación de llaveros de acceso se gestionan desde la misma aplicación."
     ],
     quick_view: {
       summary:
-        "App de cobro para socios con pagos de mensualidad, compra de keyfobs, Stripe y flujos guiados con QR.",
-      impact_label: "Flujo de pago",
+        "Los socios se inscriben, pagan mensualidades y compran llaveros de acceso mediante Stripe y códigos QR.",
+      impact_label: "Cobros con Stripe",
     },
     mediaDescriptions: [
-      "Vista principal de la aplicacion AMIFIT Cobro.",
-      "Seccion de registro para alta de nuevos miembros.",
-      "Pantalla de pago de mensualidad.",
-      "Flujo de pago mensual con integracion de Stripe.",
-      "Vista secundaria de la plataforma.",
-      "Pantalla de confirmacion de pago exitoso de mensualidad.",
+      "Página principal de AMIFIT Cobro.",
+      "Formulario de inscripción para nuevos socios.",
+      "Pantalla de pago de la mensualidad.",
+      "Pago de la mensualidad con Stripe.",
+      "Menú de registro, clases, mensualidades, promociones y compra de llaveros.",
+      "Confirmación del pago de la mensualidad.",
     ],
   },
   "AMIFIT App": {
+    name: "AMIFIT — Gestión del gimnasio",
     Project_Overview:
-      "Este proyecto entrega un sistema para gestionar membresias y pagos de Anytime Fitness Tuxtla. Centraliza la venta de keyfobs, pagos de mensualidades y manejo de inventario, integrando Stripe para pagos en linea y notificaciones por correo para confirmar compras. El backend esta construido con CodeIgniter 4 y controladores, modelos y rutas organizadas para una operacion segura y mantenible.",
+      "Anytime Fitness Tuxtla necesitaba coordinar la venta de llaveros con el cobro de las mensualidades. La aplicación usa enlaces de Stripe para los pagos en línea y envía confirmaciones por correo. Las vistas de Bootstrap se adaptan a distintas pantallas.",
     description:
-      "Desarrollo de una aplicacion en CodeIgniter 4 para gestionar operaciones de socios: validacion de llaves, cobro de mensualidades, pagos en espera durante cierres y envio de confirmaciones de compra. La interfaz usa Bootstrap para vistas responsivas y soporta enlaces de pago de Stripe con endpoints de verificacion y cancelacion.",
-    role: "Desarrollador Full-stack",
+      "Desarrollé en CodeIgniter 4 las funciones que validan compras, actualizan inventario y mantienen pagos en espera durante los cierres del gimnasio.",
+    role: "Desarrollador full stack",
     technologies: {
       Frontend: ["Bootstrap 5"],
       Backend: ["PHP", "CodeIgniter 4", "MySQL"],
       Herramientas: ["Stripe PHP", "PHPMailer", "Postman"],
-      "Gestion del Proyecto": ["GitHub"],
+      "Gestión de proyectos": ["GitHub"]
     },
     responsibilities: [
-      "Implementar el flujo de pago con Stripe: inicio, verificacion y cancelacion de pagos.",
-      "Construir MensualidadController para validacion de pagos, compras y notificaciones por correo.",
-      "Agregar modelo y logica de PagosStandby para manejar pagos durante cierres del gimnasio.",
-      "Crear rutas y controladores para keyfobs con validacion y decremento de inventario.",
-      "Estandarizar respuestas JSON, manejo de errores y headers CORS.",
-      "Configurar variables de entorno y refactorizar modelos para mejorar claridad y mantenimiento.",
+      "Implementé las rutas para iniciar, verificar y cancelar pagos con Stripe.",
+      "Desarrollé MensualidadController para validar pagos, registrar compras y enviar correos.",
+      "Creé el modelo PagosStandby para gestionar los pagos durante los cierres del gimnasio.",
+      "Añadí controles para validar existencias y descontar los llaveros vendidos.",
+      "Unifiqué las respuestas JSON, el manejo de errores y los encabezados CORS.",
+      "Configuré las variables de entorno y reorganicé los modelos para facilitar su mantenimiento.",
     ],
     achievements: [
-      "Integracion de Stripe con conceptos dinamicos de producto y manejo de pagos en standby.",
-      "Soporte de inventario para multiples tipos de productos como KeyFob, Towels y Cord.",
-      "Confirmaciones automticas por correo usando PHPMailer.",
-      "Respuestas API consistentes y mejor experiencia para desarrollo y soporte.",
+      "El gimnasio puede definir el concepto del cobro en Stripe según el producto y dejar pagos en espera.",
+      "El inventario admite llaveros, toallas y cordones.",
+      "PHPMailer envía las confirmaciones de compra de forma automática."
     ],
     quick_view: {
       summary:
-        "Sistema operativo para membresias, cobros, inventario de keyfobs y notificaciones de compra del gimnasio.",
-      impact_label: "Operacion gym",
+        "El gimnasio gestiona membresías, cobros mensuales, existencias de llaveros de acceso y confirmaciones por correo.",
+      impact_label: "Membresías e inventario",
     },
-    mediaDescriptions: ["Pantalla principal de inicio de sesion."],
+    mediaDescriptions: ["Inicio de sesión de AMIFIT."],
   },
   AEROBALAM: {
     Project_Overview:
-      "Este proyecto consistio en desarrollar una plataforma de gestion de vuelos y reservas llamada AEROBALAM. Proporciona un panel administrativo para gestionar usuarios, destinos, cupones y horarios de vuelo. El sistema incluye una vista de calendario, administracion de usuarios por roles y gestion de cupones con activacion y desactivacion.",
+      "El personal consulta horarios y pasajeros en FullCalendar y administra usuarios y destinos con DataTables. Los permisos dependen del rol de cada cuenta. Bootstrap adapta las vistas a distintas pantallas y SweetAlert2 muestra avisos al usuario.",
     description:
-      "Desarrollo de una aplicacion web en CodeIgniter 4 para operaciones de vuelos. La plataforma permite a administradores gestionar destinos, cuentas de usuario, cupones y horarios. Se integro FullCalendar para programacion de vuelos, DataTables para administracion de usuarios y destinos, y SweetAlert para mejorar la retroalimentacion al usuario. Bootstrap se utilizo para garantizar componentes responsivos.",
-    role: "Desarrollador Full-stack",
+      "Desarrollé el panel de reservas de AEROBALAM en CodeIgniter 4, con un calendario de vuelos, destinos, cuentas y cupones.",
+    role: "Desarrollador full stack",
     technologies: {
-      Frontend: ["Bootstrap 5", "FullCalendar.js", "DataTables", "SweetAlert2"],
+      Frontend: ["Bootstrap 5", "FullCalendar", "DataTables", "SweetAlert2"],
       Backend: ["PHP", "CodeIgniter 4", "MySQL"],
       Herramientas: ["Composer", "PHPMailer"],
-      "Gestion del Proyecto": ["GitHub"],
+      "Gestión de proyectos": ["GitHub"]
     },
     responsibilities: [
-      "Implementar el calendario de vuelos con FullCalendar, incluyendo vistas de horarios y detalle de pasajeros.",
-      "Desarrollar el sistema de gestion de usuarios con DataTables y operaciones CRUD.",
-      "Construir el modulo de destinos con opciones para crear, editar, activar y desactivar.",
-      "Integrar un sistema de cupones con validacion, activacion y desactivacion.",
-      "Mejorar la UI del dashboard con Bootstrap y modales interactivos.",
-      "Configurar controladores, modelos y rutas para respuestas API limpias.",
+      "Integré el calendario de vuelos con vistas de horarios y pasajeros.",
+      "Implementé la creación, consulta, edición y eliminación de usuarios con DataTables.",
+      "Habilité la creación, edición, activación y desactivación de destinos.",
+      "Implementé la validación, activación y desactivación de cupones.",
+      "Diseñé las ventanas de diálogo del panel con Bootstrap.",
+      "Configuré los controladores, modelos y rutas de la API.",
     ],
     achievements: [
-      "Integracion exitosa del calendario de vuelos con detalles de eventos en tiempo real.",
-      "Soporte CRUD completo para usuarios, destinos y cupones.",
-      "Mayor eficiencia administrativa gracias a herramientas responsivas dentro del dashboard.",
-      "Despliegue de una plataforma funcional para gestion de reservas aereas en una semana.",
+      "El calendario muestra los detalles de cada vuelo en tiempo real.",
+      "El personal puede mantener los registros de usuarios, destinos y cupones desde el panel.",
+      "El despliegue de una versión funcional del sistema de reservas tomó una semana."
     ],
     quick_view: {
       summary:
-        "Plataforma de vuelos para gestionar rutas, horarios, cupones y flujo de compra desde una sola interfaz.",
-      impact_label: "Flujo de reserva",
+        "El equipo gestiona vuelos, horarios y cupones desde un panel conectado con la compra de boletos.",
+      impact_label: "Reservas de vuelos",
     },
-    mediaDescriptions: ["Vista principal del dashboard de AEROBALAM.", "Interfaz de compra de boletos."],
+    mediaDescriptions: ["Panel principal de AEROBALAM.", "Pantalla de compra de boletos de avión."],
   },
   "Lavafy - Professional Car Wash Management Platform": {
+    name: "Lavafy — Gestión de autolavados",
     Project_Overview:
-      "Lavafy es una aplicacion web escalable y multi-tenant disenada para optimizar servicios profesionales de lavado de autos en Chiapas. Conecta a propietarios de vehiculos y lavadores mediante una interfaz digital que administra citas, pagos y operacion del personal en tiempo real.",
+      "Lavafy permite que varios negocios operen en la misma plataforma. La agenda combina la disponibilidad del personal, los días de descanso y la duración de cada servicio. Las vistas y los permisos cambian según la función del administrador, el encargado, el lavador o el cliente.",
     description:
-      "La plataforma esta construida sobre un backend robusto en Laravel 10 con un frontend dinamico en Livewire 3. Incluye un sistema completo de control de acceso por roles para Administradores, Encargados, Lavadores y Clientes. Entre sus puntos tecnicos clave destacan un motor propio de agenda, integracion con MercadoPago, dashboard mobile para operacion de campo y seguimiento del estado en tiempo real.",
-    role: "Desarrollador Full-stack",
+      "Desarrollé en Laravel y Livewire las funciones de agenda, pagos y seguimiento de servicios para autolavados en Chiapas.",
+    role: "Desarrollador full stack",
     technologies: {
-      Frontend: ["Laravel Blade", "Livewire 3", "TailwindCSS 3", "Flowbite", "Alpine.js"],
-      Backend: ["Laravel 10", "PHP 8.1", "MySQL", "MercadoPago SDK", "Laravel Sanctum"],
-      Herramientas: ["Vite", "Composer", "Git", "Puppeteer", "PestPHP"],
-      "Gestion del Proyecto": ["Metodologia Agile", "GitHub Issues"],
+      Frontend: ["Laravel Blade", "Livewire 3", "Tailwind CSS 3", "Flowbite", "Alpine.js"],
+      Backend: ["Laravel 10", "PHP 8.1", "MySQL", "Mercado Pago SDK", "Laravel Sanctum"],
+      Herramientas: ["Vite", "Composer", "Git", "Puppeteer", "Pest"],
+      "Gestión de proyectos": ["Metodología ágil", "GitHub Issues"]
     },
     responsibilities: [
-      "Arquitectar y desarrollar la solucion full-stack con Laravel y Livewire, asegurando alto rendimiento y optimizacion SEO.",
-      "Implementar un sistema RBAC complejo para gestionar de forma segura los flujos de administradores, encargados y lavadores.",
-      "Integrar la API de MercadoPago para procesamiento de pagos en tiempo real y manejo de webhooks.",
-      "Disenar y construir un dashboard mobile para lavadores que facilitara la operacion en campo y la gestion de tareas.",
-      "Desarrollar un algoritmo de agenda para administrar disponibilidad, dias de descanso y duracion de servicios.",
+      "Diseñé la arquitectura en Laravel y Livewire y trabajé en el rendimiento y la optimización para buscadores.",
+      "Implementé el control de acceso por roles para cada tipo de usuario.",
+      "Integré la API de Mercado Pago y sus notificaciones de pago en tiempo real.",
+      "Creé el panel móvil para que los lavadores gestionaran sus tareas.",
+      "Desarrollé el algoritmo que calcula los horarios disponibles.",
     ],
     achievements: [
-      "Lanzamiento exitoso de una plataforma lista para produccion con multiples roles y permisos diferenciados.",
-      "Implementación de flujos de reserva y pagos.",
-      "Interfaces diferenciadas para clientes, encargados y lavadores.",
-      "Diseño de un esquema de datos para reservas, clientes y operación del personal.",
+      "Los clientes pueden reservar y pagar el servicio desde la misma plataforma.",
+      "El esquema de datos vincula cada reserva con el cliente y la operación del personal.",
+      "Los encargados pueden seguir el estado de los servicios en tiempo real."
     ],
     quick_view: {
       summary:
-        "Plataforma multirol para reservas de lavado, operacion del personal, agenda y cobros integrados en tiempo real.",
-      impact_label: "Reservas + pagos",
+        "Los clientes reservan un lavado y pagan en línea. El personal consulta las citas y actualiza las tareas desde el celular.",
+      impact_label: "Reservas y pagos",
     },
     mediaDescriptions: [
-      "Dashboard administrativo con una vista general de metricas clave y actividad reciente.",
-      "Modulo de reportes administrativos con herramientas de analitica para el negocio.",
-      "Pantalla de configuracion general del sistema y preferencias globales.",
-      "Vista principal del cliente con landing responsiva y seleccion de servicios.",
-      "Interfaz para que clientes administren sus vehiculos registrados.",
-      "Pantalla de inicio de sesion optimizada para mobile.",
-      "Dashboard para encargados con supervision de la operacion diaria.",
-      "Panel para lavadores con gestion de tareas optimizada para campo.",
+      "Panel de administración con indicadores y actividad reciente.",
+      "Reportes de actividad del negocio.",
+      "Configuración general y preferencias de la plataforma.",
+      "Página del cliente para elegir un servicio de lavado.",
+      "Vehículos registrados en la cuenta del cliente.",
+      "Inicio de sesión desde un teléfono.",
+      "Panel del encargado para supervisar la operación diaria.",
+      "Panel móvil con las tareas del lavador.",
     ],
   },
 
   "EcoBrush — POS & CEDIS": {
-    "Project_Overview": "El punto de venta de tiendas y el sistema de distribución central comparten información de productos y pedidos. Di mantenimiento a los flujos existentes e implementé integración de catálogo entre ambas aplicaciones.",
-    "description": "Soporte a POS y distribución: integración de catálogo, validaciones de cobro y pedidos.",
-    "role": "Soporte y desarrollo de funcionalidades",
+    "technologies": {
+      "Backend": ["Laravel 10", "PHP"],
+      "Frontend": ["Livewire 3", "Blade"],
+      "Base de datos": ["MySQL"]
+    },
+    "Project_Overview": "El centro de distribución (CEDIS) mantiene el catálogo maestro que las tiendas usan para pedir mercancía y dar de alta productos. Mi trabajo consistió en conservar los identificadores de cada producto al sincronizarlo con el punto de venta (POS).",
+    "description": "Trabajé en dos aplicaciones existentes de EcoBrush. Integré los datos de productos y pedidos y revisé los cálculos del carrito.",
+    "role": "Desarrollador de soporte y mejoras",
     "responsibilities": [
-      "Implementé la integración del catálogo maestro entre CEDIS y POS, preservando la identidad de productos y SKU.",
-      "Mejoré validaciones de abastecimiento, cálculos de cobro y sincronización de productos.",
-      "Di soporte a cotizaciones, garantías y documentos de servicio, con correcciones de registros anteriores."
+      "Integré el catálogo maestro del CEDIS en los pedidos y las altas del POS, respetando los códigos de producto y SKU.",
+      "Revisé las validaciones de abastecimiento, los cálculos de cobro y la sincronización de productos.",
+      "Di soporte a cotizaciones, garantías y documentos de servicio, incluida la corrección de registros anteriores."
     ],
     "achievements": [
-      "Agregué validación numérica al cálculo del precio de color de los artículos del carrito POS."
+      "El punto de venta verifica que los importes sean numéricos antes de calcular el precio por color de cada artículo."
     ],
     "client": "EcoBrush",
     "quick_view": {
-      "summary": "Soporte a POS y distribución: integración de catálogo, validaciones de cobro y pedidos.",
-      "impact_label": "POS + CEDIS"
+      "summary": "Conecté el catálogo del centro de distribución con los puntos de venta de las tiendas y corregí validaciones de cobro.",
+      "impact_label": "Distribución y venta en tienda"
     },
     "mediaDescriptions": [
-      "EcoBrush: portada conceptual del portafolio; no es una captura del producto.",
+      "Portada conceptual de EcoBrush creada para el portafolio. No es una captura del producto.",
       "Catálogo con precios de muestra y etiquetas de documentos ilustrativas.",
-      "Carrito del POS con artículos y totales de ejemplo, capturado localmente.",
-      "Cotización ilustrativa: carrito y totales añadidos a la pantalla local.",
-      "Diagrama de aportaciones documentadas en catálogo, cobro y soporte; no es una pantalla del producto."
+      "Carrito del punto de venta con artículos y totales de ejemplo en una captura local.",
+      "Cotización ilustrativa con artículos y totales añadidos a la vista local.",
+      "Diagrama de mis aportaciones al catálogo, al cobro y al soporte. No es una pantalla del producto."
     ]
   },
   "Resident Check": {
-    "Project_Overview": "Una plataforma existente para administración residencial en la que di soporte a los accesos y reportes. Mis cambios cubrieron recuperación de contraseña, estados de cuenta y descargas móviles.",
-    "description": "Soporte residencial: recuperación de acceso, estados de cuenta y correcciones de descarga en iOS.",
-    "role": "Soporte y desarrollo de funcionalidades",
+    "technologies": {
+      "Backend": ["Laravel", "PHP"],
+      "Base de datos": ["MySQL"],
+      "Frontend": ["JavaScript"],
+      "Documentos": ["PDF"]
+    },
+    "Project_Overview": "Los residentes necesitaban recuperar su contraseña y consultar sus estados de cuenta desde el teléfono. Mi intervención abarcó el envío de enlaces de recuperación, la generación de documentos PDF y las descargas de reportes y códigos QR.",
+    "description": "En una plataforma de gestión residencial ya en uso, trabajé en el acceso de residentes e invitados y en la consulta de reportes desde el celular.",
+    "role": "Desarrollador de soporte y mejoras",
     "responsibilities": [
-      "Implementé recuperación de contraseña con token por correo y corregí la sincronización de contraseñas de usuarios invitados.",
-      "Agregué generación de estados de cuenta PDF, vistas previas y descarga de reportes.",
-      "Corregí descargas de QR y reportes en iOS y amplié el manejo de datos en notificaciones."
+      "Implementé el envío de enlaces de recuperación con caducidad por correo y corregí la sincronización de contraseñas de invitados.",
+      "Generé estados de cuenta en PDF y añadí la descarga de reportes.",
+      "Corregí las descargas de códigos QR y reportes en iOS y amplié los datos que procesan las notificaciones."
     ],
     "achievements": [
-      "Entregué vistas previas de estados de cuenta en PDF y correcciones de descarga de reportes y QR en móviles."
+      "Los residentes pueden revisar su estado de cuenta en pantalla antes de descargar el PDF."
     ],
     "client": "Resident Check",
     "quick_view": {
-      "summary": "Soporte residencial: recuperación de acceso, estados de cuenta y correcciones de descarga en iOS.",
-      "impact_label": "Soporte y funcionalidades"
+      "summary": "Implementé la recuperación de acceso y la vista previa de estados de cuenta. También corregí las descargas en iOS.",
+      "impact_label": "Acceso y reportes"
     },
     "mediaDescriptions": [
-      "Resident Check: portada conceptual del portafolio; no es una captura del producto.",
-      "Sitio público oficial.",
+      "Portada conceptual de Resident Check creada para el portafolio. No es una captura del producto.",
+      "Página de inicio del sitio oficial de Resident Check.",
       "Estado de cuenta con registros residenciales ficticios.",
-      "Diagrama de aportaciones documentadas; no es una pantalla del producto.",
-      "Pantalla de recuperación de contraseña capturada localmente; no se envió correo."
+      "Diagrama de mis aportaciones documentadas a Resident Check. No es una pantalla del producto.",
+      "Captura local de la recuperación de contraseña. No se envió ningún correo."
     ]
   },
   "IMCHISSA": {
-    "Project_Overview": "El sitio de IMCHISSA combina páginas públicas de productos y servicios con un CMS administrativo. Participé en ambas capas como integrante del equipo de desarrollo.",
-    "description": "Participación full stack en equipo: CMS editable y páginas de productos y servicios.",
-    "role": "Desarrollador Full Stack (participación en equipo)",
+    "technologies": {
+      "Backend": ["Laravel", "PHP"],
+      "Frontend": ["Livewire", "Blade", "JavaScript"],
+      "Base de datos": ["MySQL"]
+    },
+    "Project_Overview": "Las páginas de remolques, rampas y servicios muestran información que el personal administra desde un gestor de contenidos (CMS). Mi participación incluyó el catálogo, la publicación de archivos y los datos de las solicitudes de cotización.",
+    "description": "Trabajé en el sitio y el panel de IMCHISSA para que el personal pudiera editar secciones, imágenes y fichas de producto.",
+    "role": "Desarrollador full stack (trabajo en equipo)",
     "responsibilities": [
-      "Desarrollé administración CMS e integración pública para inicio, nosotros, remolques, rampas, servicios y contacto.",
-      "Trabajé en catálogo de productos, datos de solicitudes de cotización, validaciones, migraciones y seeders.",
-      "Implementé carga de archivos y manejo de recursos públicos y agregué cobertura funcional de CMS y productos."
+      "Conecté el CMS con las secciones de inicio, empresa, remolques, rampas, servicios y contacto.",
+      "Trabajé en el catálogo, los datos de cotización, las validaciones, las migraciones y la carga inicial de datos.",
+      "Implementé la carga de archivos y la gestión de recursos públicos."
     ],
     "achievements": [
-      "Conecté contenido editable con secciones públicas del sitio.",
-      "Aporté verificaciones de integración del catálogo y CMS junto con la implementación."
+      "Las secciones públicas muestran el contenido que el personal edita en el panel.",
+      "Añadí pruebas funcionales para comprobar la integración del catálogo con el CMS."
     ],
     "client": "IMCHISSA",
     "quick_view": {
-      "summary": "Participación full stack en equipo: CMS editable y páginas de productos y servicios.",
-      "impact_label": "Sitio + CMS"
+      "summary": "Como parte del equipo, conecté el gestor de contenidos con las páginas públicas de productos y servicios.",
+      "impact_label": "Sitio web y CMS"
     },
     "mediaDescriptions": [
-      "IMCHISSA: portada conceptual del portafolio; no es una captura del producto.",
-      "Sitio oficial: inicio.",
-      "Sitio oficial: rampas hidráulicas.",
-      "Diagrama conceptual del CMS y el sitio; no es una captura de administración.",
-      "Editor de inicio del CMS en una demo local con cuenta administradora ficticia.",
-      "Sitio oficial: sección de remolques."
+      "Portada conceptual de IMCHISSA creada para el portafolio. No es una captura del producto.",
+      "Página de inicio del sitio oficial de IMCHISSA.",
+      "Sección de rampas hidráulicas del sitio oficial.",
+      "Diagrama conceptual de la conexión entre el CMS y el sitio. No es una captura del panel.",
+      "Editor de la página de inicio en una demostración local con una cuenta ficticia de administrador.",
+      "Sección de remolques del sitio oficial."
     ]
   },
   "TuxVentas": {
-    "Project_Overview": "Un marketplace de anuncios e interacciones entre compradores y vendedores. Mi aporte principal fue backend y modelado de datos para publicaciones, conversaciones, reseñas y notificaciones.",
-    "description": "Backend de marketplace: anuncios, conversaciones, reseñas y diseño de datos.",
-    "role": "Desarrollador Backend — base de datos y lógica de negocio",
+    "technologies": {
+      "Backend": ["Laravel 10", "PHP", "Laravel Sanctum"],
+      "Base de datos": ["MySQL"],
+      "Frontend": ["Livewire 3"]
+    },
+    "Project_Overview": "Cada anuncio se relaciona con un vendedor, una categoría y las consultas de los interesados. Trabajé en esas relaciones y en las reglas que permiten abrir y cerrar conversaciones, recibir notificaciones y dejar reseñas.",
+    "description": "Mi aportación principal fue el backend de TuxVentas, desde la publicación de anuncios hasta las conversaciones entre compradores y vendedores.",
+    "role": "Desarrollador backend, base de datos y lógica de negocio",
     "responsibilities": [
-      "Implementé estructuras de datos y flujos backend para anuncios, categorías e interacciones de usuarios.",
-      "Contribuí a la interfaz de QR para anuncios, el manejo de imágenes y las reglas de acceso.",
-      "Trabajé en notificaciones, conversaciones, reseñas, moderación y validaciones de autenticación."
+      "Implementé las estructuras de datos para usuarios, anuncios, categorías, conversaciones y reseñas.",
+      "Colaboré en la interfaz de códigos QR de los anuncios, el manejo de imágenes y las reglas de acceso.",
+      "Trabajé en las notificaciones, la moderación y las validaciones de autenticación."
     ],
     "achievements": [
-      "Agregué estructuras de datos para usuarios, anuncios, conversaciones y reseñas.",
-      "Implementé la aceptación y cierre de conversaciones y contribuí al manejo de notificaciones."
+      "Implementé la aceptación y el cierre de conversaciones y contribuí a la actualización de las notificaciones."
     ],
     "client": "TuxVentas",
     "quick_view": {
-      "summary": "Backend de marketplace: anuncios, conversaciones, reseñas y diseño de datos.",
-      "impact_label": "Backend + datos"
+      "summary": "Modelé los datos de anuncios, conversaciones y reseñas de una plataforma de compraventa.",
+      "impact_label": "Backend y datos"
     },
     "mediaDescriptions": [
-      "TuxVentas: portada conceptual del portafolio; no es una captura del producto.",
+      "Portada conceptual de TuxVentas creada para el portafolio. No es una captura del producto.",
       "Catálogo ilustrativo con anuncios de ejemplo editados.",
-      "Detalle de anuncio con descripción y galería ajustadas para la demostración.",
-      "Preguntas y respuestas ficticias añadidas a la pantalla local.",
-      "Modelo de datos simplificado basado en documentación e implementación del proyecto."
+      "Detalle de un anuncio con descripción y galería editadas para la demostración.",
+      "Preguntas y respuestas ficticias añadidas a la vista local.",
+      "Modelo de datos simplificado a partir de la documentación y la implementación del proyecto."
     ]
   },
   "Voldo": {
-    "Project_Overview": "Una aplicación de ventas existente en la que realicé mantenimiento puntual de documentos de clientes y archivos asociados a órdenes.",
-    "description": "Mantenimiento puntual de documentos de clientes y archivos de ventas.",
-    "role": "Desarrollador — mantenimiento puntual",
+    "technologies": {
+      "Backend": ["Laravel", "PHP"],
+      "Frontend": ["Livewire", "Blade"],
+      "Base de datos": ["MySQL"]
+    },
+    "Project_Overview": "El trabajo se concentró en los archivos que acompañan una venta. Modifiqué la base de datos y los formularios de clientes y órdenes, y adapté la pantalla donde el personal valida los pedidos.",
+    "description": "Realicé cambios puntuales en una aplicación de ventas existente para gestionar documentos e imágenes desde las fichas de clientes y los pedidos.",
+    "role": "Desarrollador de software (mantenimiento puntual)",
     "responsibilities": [
-      "Agregué persistencia de documentos de clientes mediante migración y cambios de modelo y controlador.",
-      "Integré manejo de documentos en formularios de clientes y órdenes de venta.",
-      "Aporté manejo de imágenes de venta y ajustes de diseño en pantallas de validación de pedidos."
+      "Añadí una migración y modifiqué el modelo y el controlador para guardar documentos de clientes.",
+      "Integré la gestión de documentos en los formularios de clientes y órdenes de venta.",
+      "Colaboré en la gestión de imágenes de ventas y ajusté el diseño de la pantalla de validación de pedidos."
     ],
     "achievements": [
-      "Agregué la migración, el modelo y el controlador para documentos de clientes."
+      "El personal puede gestionar los archivos vinculados a cada cliente y orden desde los formularios existentes."
     ],
     "client": "Voldo",
     "quick_view": {
-      "summary": "Mantenimiento puntual de documentos de clientes y archivos de ventas.",
-      "impact_label": "Participación puntual"
+      "summary": "Añadí funciones para guardar documentos de clientes y gestionar archivos vinculados a órdenes de venta.",
+      "impact_label": "Documentos de venta"
     },
     "mediaDescriptions": [
-      "Voldo: portada conceptual del portafolio; no es una captura del producto.",
-      "Clientes con datos de contacto ficticios.",
-      "Captura ilustrativa de documento: nombre de archivo y estado editados para la imagen.",
+      "Portada conceptual de Voldo creada para el portafolio. No es una captura del producto.",
+      "Lista de clientes con datos de contacto ficticios.",
+      "Ejemplo de documento de cliente. El nombre del archivo y el estado de carga se editaron para la imagen.",
       "Cotización ilustrativa con equipo y estado de ejemplo.",
-      "Diagrama de aportaciones documentadas en documentos de clientes y órdenes; no es una pantalla del producto."
+      "Diagrama de mis aportaciones a los documentos de clientes y las órdenes de venta. No es una pantalla del producto."
     ]
   },
 };
