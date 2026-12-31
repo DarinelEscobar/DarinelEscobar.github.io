@@ -8,7 +8,7 @@ function HeroSection({ project }: { project: ProjectData }) {
   const { projects } = useUiCopy();
 
   return (
-    <section className="shell grid items-center gap-8 border-b border-[var(--rule)] pb-10 pt-20 sm:pb-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:py-16">
+    <section className="shell grid items-center gap-8 border-b border-[var(--rule)] py-8 sm:py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:py-12">
       <div className="min-w-0">
         <div className="case-kicker">
           <ProjectType source={project.source} />

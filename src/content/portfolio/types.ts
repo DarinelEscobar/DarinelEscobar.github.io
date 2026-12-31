@@ -106,6 +106,7 @@ export interface UiCopy {
     date: string;
   };
   header: {
+    skipLabel: string;
     navigationLabel: string;
     languageLabel: string;
     menuLabel: string;
@@ -135,6 +136,8 @@ export interface UiCopy {
   };
   projects: {
     title: string;
+    copyLink: string;
+    linkCopied: string;
     undated: string;
     exploreProjectLabel: string;
     viewRepositoryLabel: string;

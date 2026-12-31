@@ -28,3 +28,6 @@ dist-ssr
 *.png
 *.jpg
 *.jpeg
+
+# Raster format for social preview crawlers
+!public/portfolio-share.png

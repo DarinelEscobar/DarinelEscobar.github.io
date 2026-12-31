@@ -3,12 +3,30 @@
 
 <head>
   <meta charset="UTF-8" />
-  <script>document.documentElement.classList.toggle("dark", localStorage.getItem("theme") === "dark")</script>
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+    } catch {
+      // Keep the default light theme when storage is blocked.
+    }
+  </script>
+  <link rel="preload" href="/src/assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/src/assets/fonts/lato-latin-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/svg+xml" href="/monogram.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <meta name="description" content="Darinel Escobar, software engineer building digital products and full-stack solutions." />
   <title>Darinel Escobar — Software Engineer</title>
+  <link rel="canonical" href="https://darinelescobar.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://darinelescobar.github.io/" />
+  <meta property="og:title" content="Darinel Escobar — Software Engineer" />
+  <meta property="og:description" content="Explore my web and mobile projects, the tools I use and my role in each project." />
+  <meta property="og:image" content="https://darinelescobar.github.io/portfolio-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Darinel Escobar, software engineer specializing in web and mobile development." />
+  <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

@@ -1,3 +1,4 @@
+import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectData, UiCopy } from "@/content/portfolio/types";
 import ProjectQuickPreview from "./ProjectQuickPreview";
@@ -5,13 +6,17 @@ import ProjectType from "./ProjectType";
 import { formatPeriod } from "./dateUtils";
 import { getQuickStackHighlights, getQuickSummary, groupProjectsByYear, type CatalogView } from "./quickViewUtils";
 
+// Warm only the shared detail UI on intent. Gallery images wait for a click.
+function preloadDetails() {
+  void import("../DetailsProjects/DetailsProjects").catch(() => {});
+}
+
 interface SimplifiedProjectsViewProps {
   projects: ProjectData[];
   featured: boolean;
   view: CatalogView;
   copy: UiCopy["projects"];
   dateLocale: string;
-  onOpenProject: (id: string, button: HTMLButtonElement) => void;
 }
 
 export default function SimplifiedProjectsView({
@@ -20,8 +25,8 @@ export default function SimplifiedProjectsView({
   view,
   copy,
   dateLocale,
-  onOpenProject,
 }: SimplifiedProjectsViewProps) {
+  const { pathname, search } = useLocation();
   if (!projects.length) return <p>{copy.noProjectsAvailableLabel}</p>;
 
   function renderProject(project: ProjectData) {
@@ -36,15 +41,18 @@ export default function SimplifiedProjectsView({
           {period && <span className="project-dates">{period}</span>}
         </div>
         <h3>
-          <button
-            type="button"
+          <Link
+            id={"project-" + project.id}
+            to={"/Project/" + project.id}
+            state={{ background: { pathname, search } }}
             aria-label={copy.openProjectDetailsLabel + " · " + project.name}
             aria-haspopup="dialog"
-            onClick={event => onOpenProject(project.id, event.currentTarget)}
+            onPointerEnter={preloadDetails}
+            onFocus={preloadDetails}
           >
             {project.name}
             <ArrowUpRight aria-hidden="true" size={21} />
-          </button>
+          </Link>
         </h3>
         {!featured && view === "grid" && <p className="project-summary">{getQuickSummary(project)}</p>}
         <p className="project-tech">{getQuickStackHighlights(project).join(" · ")}</p>

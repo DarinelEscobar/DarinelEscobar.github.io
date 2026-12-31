@@ -7,6 +7,7 @@ export const uiCopy: Record<Language, UiCopy> = {
       date: "en-US",
     },
     header: {
+      skipLabel: "Skip to content",
       navigationLabel: "Navigation",
       languageLabel: "Language:",
       menuLabel: "Menu",
@@ -51,6 +52,8 @@ export const uiCopy: Record<Language, UiCopy> = {
     },
     projects: {
       title: "Projects",
+      copyLink: "Copy link",
+      linkCopied: "Link copied",
       undated: "Undated",
       exploreProjectLabel: "Explore project",
       viewRepositoryLabel: "View repository",
@@ -92,6 +95,7 @@ export const uiCopy: Record<Language, UiCopy> = {
       date: "es-MX",
     },
     header: {
+      skipLabel: "Saltar al contenido",
       navigationLabel: "Navegación",
       languageLabel: "Idioma:",
       menuLabel: "Menú",
@@ -136,6 +140,8 @@ export const uiCopy: Record<Language, UiCopy> = {
     },
     projects: {
       title: "Proyectos",
+      copyLink: "Copiar enlace",
+      linkCopied: "Enlace copiado",
       undated: "Sin fecha",
       exploreProjectLabel: "Explorar proyecto",
       viewRepositoryLabel: "Ver repositorio",

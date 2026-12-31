@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Expand, Minimize, Play, ZoomIn, ZoomOut } fr
 import { useSwipeable } from "react-swipeable";
 import { usePortfolioContent } from "@/lib/portfolioContent";
 import type { ProjectMedia } from "@/content/portfolio/types";
-import { getAssetImage } from "./utils";
+import { getAssetImage, getThumbnail } from "@/lib/assetImages";
 import "./media-gallery.css";
 
 const control = "grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]";
@@ -30,9 +30,14 @@ function MediaGallery({ media }: { media: ProjectMedia[] }) {
   const portrait = !isVideo && ratio < 1;
 
   // Thumbnails usually decode first, so the right layout is ready before selection.
-  function measure(url: string, image: HTMLImageElement) {
-    if (ratios[url] || !image.naturalHeight) return;
-    setRatios(values => ({ ...values, [url]: image.naturalWidth / image.naturalHeight }));
+  function measure(url: string, image: HTMLImageElement, thumbnail = false) {
+    if (!image.naturalHeight) return;
+    const ratio = image.naturalWidth / image.naturalHeight;
+    // The full image corrects any rounding from the smaller thumbnail before zooming.
+    setRatios(values => {
+      if (values[url] === ratio || (thumbnail && values[url])) return values;
+      return { ...values, [url]: ratio };
+    });
   }
 
   function startPress(event: PointerEvent<HTMLButtonElement>) {
@@ -176,10 +181,10 @@ function MediaGallery({ media }: { media: ProjectMedia[] }) {
                 >
                   {preview && (
                     <img
-                      src={getAssetImage(preview)}
+                      src={getThumbnail(preview)}
                       alt=""
                       loading="lazy"
-                      onLoad={event => measure(preview, event.currentTarget)}
+                      onLoad={event => measure(preview, event.currentTarget, true)}
                     />
                   )}
                   {item.type === "video" && (

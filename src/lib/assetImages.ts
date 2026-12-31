@@ -33,3 +33,22 @@ export const getAssetImage = (url: string): string => {
 
   return resolvedAsset;
 };
+
+// The Vite plugin only emits variants in production builds.
+const covers: Record<string, number[]> | undefined = import.meta.env.PROJECT_COVERS;
+
+export function getCoverSrcSet(url: string) {
+  const widths = covers?.[normalizeAssetPath(url)];
+  if (!widths) return undefined;
+
+  const image = getAssetImage(url);
+  return widths.map((width, index) => {
+    const file = index === widths.length - 1 ? image : image + "." + width + ".webp";
+    return file + " " + width + "w";
+  }).join(", ");
+}
+
+export function getThumbnail(url: string) {
+  const image = getAssetImage(url);
+  return covers && /\.(webp|png|jpe?g)$/i.test(image) ? image + ".160.webp" : image;
+}

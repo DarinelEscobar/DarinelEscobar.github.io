@@ -1,13 +1,16 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { ProjectData } from "@/content/portfolio/types";
 import useReveal from "@/hooks/useReveal";
 import "./details.css";
+import CopyProjectLink from "./CopyProjectLink";
+import LanguageToggle from "../Header/LanguageToggle";
+import useLanguage from "@/hooks/useLanguage";
 import HeroSection from "./HeroSection";
 import ProjectDetails from "./ProjectDetails";
 import TechnicalSidebar from "./TechnicalSidebar";
 import ScrollIndicator from "./ScrollIndicator";
-import { usePortfolioContent } from "@/lib/portfolioContent";
+import { useUiCopy } from "@/lib/portfolioContent";
 
 interface DetailsProjectsProps {
   project: ProjectData;
@@ -24,9 +27,10 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [showScrollHint, setShowScrollHint] = useState(false);
-  const { language } = usePortfolioContent();
+  const { language, setLanguage } = useLanguage();
+  const { header } = useUiCopy();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     dialog?.showModal();
     closeRef.current?.focus({ preventScroll: true });
@@ -104,7 +108,8 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
       [{ opacity: 1 }, { opacity: 0, transform: "translateY(8px)" }],
       { duration: 160, easing: "ease-in", fill: "forwards" }
     );
-    fade.finished.then(onClose, onClose);
+    const finish = () => { if (dialog.open) onClose(); };
+    fade.finished.then(finish, finish);
   }
 
   return (
@@ -118,16 +123,22 @@ const DetailsProjects: React.FC<DetailsProjectsProps> = ({
         dismiss();
       }}
     >
-      <div ref={scrollContainerRef} className="h-full w-full overflow-y-auto overscroll-contain">
-        <button
-          type="button"
-          ref={closeRef}
-          onClick={dismiss}
-          aria-label={language === "es" ? "Cerrar detalle del proyecto" : "Close project details"}
-          className="fixed right-4 top-4 z-50 grid h-11 w-11 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
-        >
-          <X aria-hidden="true" size={20} />
-        </button>
+      <div ref={scrollContainerRef} className="h-full w-full overflow-y-auto overscroll-contain scroll-pt-16">
+        <div className="sticky top-0 z-10 bg-[var(--paper)]">
+          <div className="shell project-toolbar">
+            <CopyProjectLink />
+            <LanguageToggle language={language} setLanguage={setLanguage} tooltipLabel={header.languageLabel} />
+            <button
+              type="button"
+              ref={closeRef}
+              onClick={dismiss}
+              aria-label={language === "es" ? "Cerrar detalle del proyecto" : "Close project details"}
+              className="header-icon"
+            >
+              <X aria-hidden="true" size={20} />
+            </button>
+          </div>
+        </div>
 
         <div ref={contentRef}>
           <HeroSection project={project} />

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { readPreference, writePreference } from "@/lib/preferences";
 import type { Language } from "@/content/portfolio/types";
 
 export interface LanguageContextValue {
@@ -18,7 +19,7 @@ function getInitialLanguage(): Language {
     return "en";
   }
 
-  const storedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+  const storedLanguage = readPreference(LANGUAGE_STORAGE_KEY);
   return storedLanguage === "es" ? "es" : "en";
 }
 
@@ -27,7 +28,7 @@ export const LanguageProvider: React.FC<React.PropsWithChildren> = ({ children }
 
   useEffect(() => {
     document.documentElement.lang = language;
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    writePreference(LANGUAGE_STORAGE_KEY, language);
   }, [language]);
 
   const value = useMemo<LanguageContextValue>(

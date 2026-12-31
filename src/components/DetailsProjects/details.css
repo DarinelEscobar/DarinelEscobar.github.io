@@ -1,3 +1,40 @@
+.project-sheet[open] {
+  padding-top: env(safe-area-inset-top);
+}
+
+.project-toolbar {
+  display: flex;
+  align-items: center;
+  min-height: 4rem;
+  gap: .75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-toolbar .language-toggle {
+  margin-left: auto;
+}
+
+.project-toolbar .header-icon {
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  outline-offset: 0;
+}
+
+.copy-project-link {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+.copy-project-link:is(:hover, :focus-visible),
+.copy-project-link svg {
+  color: var(--accent-ink);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .project-sheet[open] {
     animation: rise-in .2s ease-out;
